@@ -10,6 +10,7 @@ import {
 
 const SUBSCRIPTION_PRICE = "subscription-token-price";
 const COST_PER_TURN = "t3-cost-per-turn";
+const COST_PER_TASK = "aa-cost-per-task-index";
 
 const SELLERS: [RegExp, string][] = [
   [/^ChatGPT/, "OpenAI"],
@@ -82,6 +83,13 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
         : [];
     });
 
+  const costPerTask = new Map(
+    observations(COST_PER_TASK).map(({ variant, value }) => [
+      `${variant.modelId}@${variant.effort}`,
+      value,
+    ]),
+  );
+
   const effortsByModel = new Map<string, Effort[]>();
   for (const observation of observations(COST_PER_TURN)) {
     const { users, perTurn } = TurnDetails.assert(observation.details);
@@ -89,6 +97,8 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
     efforts.push({
       effort: EffortLevel.assert(observation.variant.effort),
       apiUsdPerTurn: observation.value,
+      apiUsdPerTask:
+        costPerTask.get(`${observation.variant.modelId}@${observation.variant.effort}`) ?? null,
       tokensPerTurn: perTurn.fresh + perTurn.cached + perTurn.written + perTurn.output,
       users,
     });
