@@ -1,102 +1,155 @@
 import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import "./App.css";
+import { CostChart } from "./CostChart.tsx";
+import { costsOnPlan, defaultPlan } from "./cost.ts";
+import { EFFORTS, type EffortLevel, type Plan } from "./data/types.ts";
+import { perTier as data } from "./data/generated.ts";
+import { formatFee } from "./format.ts";
+import { PlanPicker } from "./PlanPicker.tsx";
+import { ThemeToggle } from "./ThemeToggle.tsx";
+import { VIEWS, type View } from "./view.ts";
 
-function App() {
-  const [count, setCount] = useState(0);
+const efforts = EFFORTS.filter((effort) =>
+  data.models.some((model) => model.efforts.some((entry) => entry.effort === effort)),
+);
+
+const readParam = (key: string) => new URLSearchParams(window.location.search).get(key);
+
+const writeParam = (key: string, value: string) => {
+  const params = new URLSearchParams(window.location.search);
+  params.set(key, value);
+  window.history.replaceState(null, "", `?${params}`);
+};
+
+export default function App() {
+  const [plan, setPlan] = useState<Plan>(
+    () => data.plans.find((entry) => entry.name === readParam("plan")) ?? defaultPlan(data),
+  );
+  const [view, setView] = useState<View>(
+    () => VIEWS.find((entry) => entry.id === readParam("view")) ?? VIEWS[0],
+  );
+  const [shownEfforts, setShownEfforts] = useState(() => new Set<EffortLevel>(efforts));
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  const selectPlan = (next: Plan) => {
+    setPlan(next);
+    setPickerOpen(false);
+    writeParam("plan", next.name);
+  };
+
+  const selectView = (next: View) => {
+    setView(next);
+    writeParam("view", next.id);
+  };
+
+  const toggleEffort = (effort: EffortLevel) =>
+    setShownEfforts((current) => {
+      const next = new Set(current);
+      if (!next.delete(effort)) next.add(effort);
+      return next;
+    });
+
+  const rows = costsOnPlan(data, plan, shownEfforts);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="flex min-h-dvh flex-col">
+      <header className="flex flex-wrap items-center gap-x-8 border-b border-line px-4 md:h-[60px] md:flex-nowrap md:px-7">
+        <a href="/" className="flex h-[60px] items-center text-[26px] font-medium tracking-tight">
+          <span className="text-fg-2">per</span>
+          <span>tier</span>
+        </a>
+        <nav
+          aria-label="Views"
+          className="order-last -mx-4 flex w-[calc(100%+2rem)] gap-6 overflow-x-auto border-t border-line px-4 md:order-none md:mx-0 md:h-full md:w-auto md:border-0 md:px-0"
+        >
+          {VIEWS.map((entry) => (
+            <button
+              key={entry.id}
+              type="button"
+              aria-pressed={view.id === entry.id}
+              onClick={() => selectView(entry)}
+              className={`h-12 shrink-0 border-b-2 text-sm transition-colors md:h-full ${view.id === entry.id ? "border-accent text-fg" : "border-transparent text-fg-2 hover:text-fg"}`}
+            >
+              {entry.label}
+            </button>
+          ))}
+        </nav>
+        <div className="ml-auto">
+          <ThemeToggle />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <div className="flex flex-1 flex-col md:flex-row">
+        <aside className="border-b border-line md:order-last md:w-[280px] md:shrink-0 md:border-b-0 md:border-l">
+          <button
+            type="button"
+            aria-expanded={pickerOpen}
+            onClick={() => setPickerOpen((open) => !open)}
+            className="flex w-full items-center justify-between px-4 py-3 text-sm md:hidden"
+          >
+            <span>
+              <span className="text-fg-3">Plan </span>
+              {plan.name}
+            </span>
+            <span aria-hidden className="text-fg-3">
+              {pickerOpen ? "▴" : "▾"}
+            </span>
+          </button>
+          <div
+            className={`flex-col gap-6 px-4 pb-6 md:sticky md:top-0 md:flex md:max-h-dvh md:overflow-y-auto md:px-5 md:pt-6 ${pickerOpen ? "flex" : "hidden"}`}
+          >
+            <section className="flex flex-col gap-2">
+              <h2 className="text-[13px] font-semibold">Reasoning</h2>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                {efforts.map((effort) => {
+                  const shown = shownEfforts.has(effort);
+                  return (
+                    <button
+                      key={effort}
+                      type="button"
+                      data-testid="effort-toggle"
+                      aria-pressed={shown}
+                      onClick={() => toggleEffort(effort)}
+                      className={shown ? "text-fg" : "text-fg-3 line-through"}
+                    >
+                      {effort}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+            <PlanPicker plans={data.plans} selected={plan} onSelect={selectPlan} />
+          </div>
+        </aside>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <main className="flex min-w-0 flex-1 flex-col">
+          <div className="flex-1 px-4 py-6 md:px-7">
+            <div className="mb-6 flex flex-col gap-1">
+              <h1 className="text-[19px] font-semibold">
+                {plan.name}{" "}
+                <span className="font-normal text-fg-2">· {formatFee(plan.feeUsd)}/mo</span>
+              </h1>
+              <p className="max-w-[62ch] text-sm text-fg-2">
+                {view.description} Sorted cheapest first.
+              </p>
+            </div>
+            <CostChart rows={rows} view={view} />
+          </div>
+          <footer className="flex flex-col gap-1 border-t border-line px-4 py-4 text-xs text-fg-3 md:px-7">
+            <p>
+              Data from{" "}
+              <a href="https://mypriors.com/subsidies" className="text-fg-2 hover:text-fg">
+                Priors
+              </a>{" "}
+              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry and plan
+              allowances from Real API Pricing.
+            </p>
+            <p>
+              A plan's cost per turn assumes you use the whole allowance, so the real figure is
+              never lower.
+            </p>
+          </footer>
+        </main>
+      </div>
+    </div>
   );
 }
-
-export default App;
