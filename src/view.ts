@@ -6,7 +6,7 @@ export const VIEWS = [
     id: "cost",
     label: "Cost per turn",
     description:
-      "What one turn of real coding work uses up of this plan, next to what the same turn costs at API prices.",
+      "What one turn of real coding work uses up of a plan, next to what the same turn costs at API prices.",
     measure: (effort: EffortCost) => effort.planUsdPerTurn,
     value: (effort: EffortCost) => formatUsd(effort.planUsdPerTurn),
     detail: (effort: EffortCost) =>
@@ -15,7 +15,7 @@ export const VIEWS = [
   {
     id: "turns",
     label: "Turns per month",
-    description: "How many average turns this plan covers in a month before you hit the limit.",
+    description: "How many average turns a plan covers in a month before you hit the limit.",
     measure: (effort: EffortCost) => effort.turnsPerMonth,
     value: (effort: EffortCost) => formatCount(effort.turnsPerMonth),
     detail: (effort: EffortCost) => `${formatUsd(effort.planUsdPerTurn)} a turn`,

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { CostChart } from "./CostChart.tsx";
-import { costsOnPlan, defaultPlan } from "./cost.ts";
+import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type EffortLevel, type Plan } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
 import { formatFee } from "./format.ts";
@@ -12,33 +12,44 @@ const efforts = EFFORTS.filter((effort) =>
   data.models.some((model) => model.efforts.some((entry) => entry.effort === effort)),
 );
 
-const readParam = (key: string) => new URLSearchParams(window.location.search).get(key);
+const allPlans = data.plans.map((plan) => plan.name);
 
-const writeParam = (key: string, value: string) => {
+const readParams = (key: string) => new URLSearchParams(window.location.search).getAll(key);
+
+const writeParams = (key: string, values: readonly string[]) => {
   const params = new URLSearchParams(window.location.search);
-  params.set(key, value);
-  window.history.replaceState(null, "", `?${params}`);
+  params.delete(key);
+  for (const value of values) params.append(key, value);
+  window.history.replaceState(null, "", params.size > 0 ? `?${params}` : window.location.pathname);
+};
+
+const initialPlans = () => {
+  const linked = readParams("plan").filter((name) => allPlans.includes(name));
+  return new Set(linked.length > 0 ? linked : allPlans);
 };
 
 export default function App() {
-  const [plan, setPlan] = useState<Plan>(
-    () => data.plans.find((entry) => entry.name === readParam("plan")) ?? defaultPlan(data),
-  );
+  const [selectedPlans, setSelectedPlans] = useState<ReadonlySet<string>>(initialPlans);
   const [view, setView] = useState<View>(
-    () => VIEWS.find((entry) => entry.id === readParam("view")) ?? VIEWS[0],
+    () => VIEWS.find((entry) => entry.id === readParams("view")[0]) ?? VIEWS[0],
   );
   const [shownEfforts, setShownEfforts] = useState(() => new Set<EffortLevel>(efforts));
   const [pickerOpen, setPickerOpen] = useState(false);
 
-  const selectPlan = (next: Plan) => {
-    setPlan(next);
-    setPickerOpen(false);
-    writeParam("plan", next.name);
+  const choosePlans = (names: ReadonlySet<string>) => {
+    setSelectedPlans(names);
+    writeParams("plan", names.size === allPlans.length ? [] : [...names]);
+  };
+
+  const togglePlan = (plan: Plan) => {
+    const next = new Set(selectedPlans);
+    if (!next.delete(plan.name)) next.add(plan.name);
+    choosePlans(next);
   };
 
   const selectView = (next: View) => {
     setView(next);
-    writeParam("view", next.id);
+    writeParams("view", [next.id]);
   };
 
   const toggleEffort = (effort: EffortLevel) =>
@@ -48,7 +59,13 @@ export default function App() {
       return next;
     });
 
-  const rows = costsOnPlan(data, plan, shownEfforts);
+  const sections = data.plans
+    .filter((plan) => selectedPlans.has(plan.name))
+    .map((plan) => ({ plan, rows: costsOnPlan(data, plan, shownEfforts) }))
+    .filter(({ rows }) => rows.length > 0);
+  const max = Math.max(
+    ...sections.flatMap(({ rows }) => rows.flatMap((row) => row.efforts.map(view.measure))),
+  );
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -87,8 +104,8 @@ export default function App() {
             className="flex w-full items-center justify-between px-4 py-3 text-sm md:hidden"
           >
             <span>
-              <span className="text-fg-3">Plan </span>
-              {plan.name}
+              <span className="text-fg-3">Plans </span>
+              {selectedPlans.size} of {allPlans.length}
             </span>
             <span aria-hidden className="text-fg-3">
               {pickerOpen ? "▴" : "▾"}
@@ -117,22 +134,46 @@ export default function App() {
                 })}
               </div>
             </section>
-            <PlanPicker plans={data.plans} selected={plan} onSelect={selectPlan} />
+            <PlanPicker
+              plans={data.plans}
+              selected={selectedPlans}
+              onToggle={togglePlan}
+              onSelectAll={() => choosePlans(new Set(allPlans))}
+              onSelectNone={() => choosePlans(new Set())}
+            />
           </div>
         </aside>
 
         <main className="flex min-w-0 flex-1 flex-col">
           <div className="flex-1 px-4 py-6 md:px-7">
-            <div className="mb-6 flex flex-col gap-1">
-              <h1 className="text-[19px] font-semibold">
-                {plan.name}{" "}
-                <span className="font-normal text-fg-2">· {formatFee(plan.feeUsd)}/mo</span>
-              </h1>
+            <div className="mb-8 flex flex-col gap-1">
+              <h1 className="text-[19px] font-semibold">{view.label}</h1>
               <p className="max-w-[62ch] text-sm text-fg-2">
-                {view.description} Sorted cheapest first.
+                {view.description} Models are sorted cheapest first within each plan, and every plan
+                shares one scale.
               </p>
             </div>
-            <CostChart rows={rows} view={view} />
+            {sections.length === 0 ? (
+              <p className="py-16 text-center text-sm text-fg-3">
+                {selectedPlans.size === 0
+                  ? "Pick a plan in the sidebar."
+                  : "No model on the plans you picked has the reasoning efforts you picked."}
+              </p>
+            ) : (
+              <div className="flex flex-col gap-12">
+                {sections.map(({ plan, rows }) => (
+                  <section key={plan.name} data-testid="plan-section" aria-label={plan.name}>
+                    <h2 className="mb-5 border-b border-line pb-2 text-[17px] font-semibold">
+                      {plan.name}{" "}
+                      <span className="font-normal text-fg-2">
+                        · {plan.seller} · {formatFee(plan.feeUsd)}/mo
+                      </span>
+                    </h2>
+                    <CostChart rows={rows} view={view} max={max} />
+                  </section>
+                ))}
+              </div>
+            )}
           </div>
           <footer className="flex flex-col gap-1 border-t border-line px-4 py-4 text-xs text-fg-3 md:px-7">
             <p>

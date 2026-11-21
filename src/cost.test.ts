@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import { costsOnPlan, defaultPlan } from "./cost.ts";
+import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type PerTier } from "./data/types.ts";
 
 const all = new Set(EFFORTS);
@@ -67,8 +67,4 @@ describe("costsOnPlan", () => {
       "cheap",
     ]);
   });
-});
-
-test("defaultPlan picks the plan that sells the most models", () => {
-  expect(defaultPlan(data).name).toBe("Big");
 });

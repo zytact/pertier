@@ -46,8 +46,3 @@ export const costsOnPlan = (
     })
     .toSorted((a, b) => cheapest(a) - cheapest(b));
 };
-
-export const defaultPlan = (data: PerTier): Plan => {
-  const modelCount = (plan: Plan) => data.prices.filter((price) => price.plan === plan.name).length;
-  return data.plans.toSorted((a, b) => modelCount(b) - modelCount(a) || b.feeUsd - a.feeUsd)[0];
-};
