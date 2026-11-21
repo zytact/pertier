@@ -5,6 +5,7 @@ One file per user-facing feature of pertier. Each says how a user reaches the fe
 | Feature          | File                                       | Entry points                                                                                                               |
 | ---------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | Plan picker      | [plan-picker.md](plan-picker.md)           | Sidebar "Plans" list with "All" and "None", "Find plans" search, `/` shortcut, repeated `?plan=` URL, phone "Plans" toggle |
+| Model filter     | [model-filter.md](model-filter.md)         | Sidebar "Models" list with "All" and "None", "Find models" search, repeated `?model=` URL                                  |
 | Cost per turn    | [cost-per-turn.md](cost-per-turn.md)       | "Cost per turn" tab (default), `?view=cost`                                                                                |
 | Turns per month  | [turns-per-month.md](turns-per-month.md)   | "Turns per month" tab, `?view=turns`                                                                                       |
 | Reasoning filter | [reasoning-filter.md](reasoning-filter.md) | Sidebar "Reasoning" toggles                                                                                                |

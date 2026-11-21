@@ -2,7 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type PerTier } from "./data/types.ts";
 
-const all = new Set(EFFORTS);
+const all = { efforts: new Set(EFFORTS), models: new Set(["cheap", "pricey"]) };
 
 const data: PerTier = {
   snapshotDate: "2026-11-21",
@@ -56,15 +56,23 @@ describe("costsOnPlan", () => {
       "cheap",
       "pricey",
     ]);
-    expect(costsOnPlan(data, data.plans[1], new Set(["high"])).map((row) => row.model.id)).toEqual([
-      "pricey",
-      "cheap",
-    ]);
+    expect(
+      costsOnPlan(data, data.plans[1], { ...all, efforts: new Set(["high"] as const) }).map(
+        (row) => row.model.id,
+      ),
+    ).toEqual(["pricey", "cheap"]);
+  });
+
+  test("shows only the picked models", () => {
+    const shown = { ...all, models: new Set(["pricey"]) };
+    expect(costsOnPlan(data, data.plans[1], shown).map((row) => row.model.id)).toEqual(["pricey"]);
   });
 
   test("drops models with no shown effort", () => {
-    expect(costsOnPlan(data, data.plans[1], new Set(["low"])).map((row) => row.model.id)).toEqual([
-      "cheap",
-    ]);
+    expect(
+      costsOnPlan(data, data.plans[1], { ...all, efforts: new Set(["low"] as const) }).map(
+        (row) => row.model.id,
+      ),
+    ).toEqual(["cheap"]);
   });
 });

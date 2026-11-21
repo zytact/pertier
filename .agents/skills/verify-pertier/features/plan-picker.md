@@ -10,7 +10,7 @@ The user picks which subscriptions to compare. Every plan starts selected. Click
 - Search. Typing in "Find plans" filters the list on seller and plan name. With no match it shows `No plan matches "<query>".` Search does not change the selection.
 - `/` focuses the search box from anywhere outside a text field.
 - The selection goes into the URL as repeated `plan=` parameters. With every plan selected, the URL has no `plan=`. Opening a link restores its plans. A link whose plans are all unknown falls back to every plan.
-- On phones (below 768px) the list collapses behind a "Plans <n> of <total>" toggle at the top. It stays open while you toggle plans.
+- On phones (below 768px) the list collapses behind a "Plans <n> of <total> · Models <n> of <total>" toggle at the top. It stays open while you toggle plans.
 
 ## How to get to it (user POV)
 
@@ -25,7 +25,7 @@ The user picks which subscriptions to compare. Every plan starts selected. Click
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
 node $D open /
 node $D text '[data-testid="plan-count"]'
-node $D click 'button :: None'
+node $D click 'button[aria-label="Select no plans"]'
 node $D text main
 node $D click '[data-testid="plan"] :: ChatGPT Pro 500'
 node $D click '[data-testid="plan"] :: Claude Ultra'
@@ -36,7 +36,7 @@ node $D click '[data-testid="plan"] :: Claude Ultra'
 node $D count '[data-testid="plan-section"]'
 node $D open '/?plan=Claude+Ultra&plan=Cursor+Ultra%2C+legacy'
 node $D eval '[...document.querySelectorAll("[data-testid=plan-section] h2")].map((h) => h.textContent)'
-node $D click 'button :: All'
+node $D click 'button[aria-label="Select all plans"]'
 node $D eval 'location.search'
 PERTIER_VIEWPORT=390x844 node $D text 'aside button[aria-expanded]'
 ```

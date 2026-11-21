@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Checklist } from "./Checklist.tsx";
+import { visibleColor } from "./color.ts";
 import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
-import { EFFORTS, type EffortLevel, type Plan } from "./data/types.ts";
+import { EFFORTS, type EffortLevel } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
 import { formatFee } from "./format.ts";
-import { PlanPicker } from "./PlanPicker.tsx";
+import { readParams, useUrlSelection, writeParams } from "./selection.ts";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 import { VIEWS, type View } from "./view.ts";
 
@@ -13,39 +15,23 @@ const efforts = EFFORTS.filter((effort) =>
 );
 
 const allPlans = data.plans.map((plan) => plan.name);
+const allModels = data.models.map((model) => model.id);
 
-const readParams = (key: string) => new URLSearchParams(window.location.search).getAll(key);
-
-const writeParams = (key: string, values: readonly string[]) => {
-  const params = new URLSearchParams(window.location.search);
-  params.delete(key);
-  for (const value of values) params.append(key, value);
-  window.history.replaceState(null, "", params.size > 0 ? `?${params}` : window.location.pathname);
-};
-
-const initialPlans = () => {
-  const linked = readParams("plan").filter((name) => allPlans.includes(name));
-  return new Set(linked.length > 0 ? linked : allPlans);
-};
+const planItems = data.plans.map((plan) => ({
+  key: plan.name,
+  label: plan.name,
+  group: plan.seller,
+  detail: formatFee(plan.feeUsd),
+}));
 
 export default function App() {
-  const [selectedPlans, setSelectedPlans] = useState<ReadonlySet<string>>(initialPlans);
+  const plans = useUrlSelection("plan", allPlans);
+  const models = useUrlSelection("model", allModels);
   const [view, setView] = useState<View>(
     () => VIEWS.find((entry) => entry.id === readParams("view")[0]) ?? VIEWS[0],
   );
   const [shownEfforts, setShownEfforts] = useState(() => new Set<EffortLevel>(efforts));
   const [pickerOpen, setPickerOpen] = useState(false);
-
-  const choosePlans = (names: ReadonlySet<string>) => {
-    setSelectedPlans(names);
-    writeParams("plan", names.size === allPlans.length ? [] : [...names]);
-  };
-
-  const togglePlan = (plan: Plan) => {
-    const next = new Set(selectedPlans);
-    if (!next.delete(plan.name)) next.add(plan.name);
-    choosePlans(next);
-  };
 
   const selectView = (next: View) => {
     setView(next);
@@ -59,9 +45,25 @@ export default function App() {
       return next;
     });
 
+  const modelsOnPlans = new Set(
+    data.prices.filter((price) => plans.selected.has(price.plan)).map((price) => price.modelId),
+  );
+  const modelItems = data.models
+    .filter((model) => modelsOnPlans.has(model.id))
+    .toSorted((a, b) => a.lab.localeCompare(b.lab))
+    .map((model) => ({
+      key: model.id,
+      label: model.name,
+      group: model.lab,
+      color: visibleColor(model.color),
+    }));
+
   const sections = data.plans
-    .filter((plan) => selectedPlans.has(plan.name))
-    .map((plan) => ({ plan, rows: costsOnPlan(data, plan, shownEfforts) }))
+    .filter((plan) => plans.selected.has(plan.name))
+    .map((plan) => ({
+      plan,
+      rows: costsOnPlan(data, plan, { efforts: shownEfforts, models: models.selected }),
+    }))
     .filter(({ rows }) => rows.length > 0);
   const max = Math.max(
     ...sections.flatMap(({ rows }) => rows.flatMap((row) => row.efforts.map(view.measure))),
@@ -105,7 +107,10 @@ export default function App() {
           >
             <span>
               <span className="text-fg-3">Plans </span>
-              {selectedPlans.size} of {allPlans.length}
+              {plans.selected.size} of {allPlans.length}
+              <span className="text-fg-3"> · Models </span>
+              {modelItems.filter((item) => models.selected.has(item.key)).length} of{" "}
+              {modelItems.length}
             </span>
             <span aria-hidden className="text-fg-3">
               {pickerOpen ? "▴" : "▾"}
@@ -134,12 +139,26 @@ export default function App() {
                 })}
               </div>
             </section>
-            <PlanPicker
-              plans={data.plans}
-              selected={selectedPlans}
-              onToggle={togglePlan}
-              onSelectAll={() => choosePlans(new Set(allPlans))}
-              onSelectNone={() => choosePlans(new Set())}
+            <Checklist
+              title="Plans"
+              noun="plan"
+              testId="plan"
+              items={planItems}
+              selected={plans.selected}
+              onToggle={plans.toggle}
+              onSelectAll={plans.selectAll}
+              onSelectNone={plans.selectNone}
+              slashFocuses
+            />
+            <Checklist
+              title="Models"
+              noun="model"
+              testId="model"
+              items={modelItems}
+              selected={models.selected}
+              onToggle={models.toggle}
+              onSelectAll={models.selectAll}
+              onSelectNone={models.selectNone}
             />
           </div>
         </aside>
@@ -155,9 +174,11 @@ export default function App() {
             </div>
             {sections.length === 0 ? (
               <p className="py-16 text-center text-sm text-fg-3">
-                {selectedPlans.size === 0
+                {plans.selected.size === 0
                   ? "Pick a plan in the sidebar."
-                  : "No model on the plans you picked has the reasoning efforts you picked."}
+                  : models.selected.size === 0
+                    ? "Pick a model in the sidebar."
+                    : "None of the models you picked is on these plans with the reasoning efforts you picked."}
               </p>
             ) : (
               <div className="flex flex-col gap-12">
