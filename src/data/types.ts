@@ -1,0 +1,50 @@
+export const EFFORTS = [
+  "none",
+  "minimal",
+  "low",
+  "medium",
+  "high",
+  "xhigh",
+  "max",
+  "default",
+] as const;
+
+export type EffortLevel = (typeof EFFORTS)[number];
+
+export const CONFIDENCES = ["high", "medium", "low", "preliminary", "assumed"] as const;
+
+export type Confidence = (typeof CONFIDENCES)[number];
+
+export type Effort = {
+  effort: EffortLevel;
+  apiUsdPerTurn: number;
+  tokensPerTurn: number;
+  users: number;
+};
+
+export type Model = {
+  id: string;
+  name: string;
+  lab: string;
+  color: string;
+  efforts: Effort[];
+};
+
+export type Plan = {
+  name: string;
+  seller: string;
+  feeUsd: number;
+};
+
+export type Price = {
+  plan: string;
+  modelId: string;
+  confidence: Confidence;
+} & ({ kind: "perMtok"; usdPerMtok: number } | { kind: "apiShare"; apiShare: number });
+
+export type PerTier = {
+  snapshotDate: string;
+  plans: Plan[];
+  models: Model[];
+  prices: Price[];
+};
