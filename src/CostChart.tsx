@@ -1,14 +1,10 @@
+import { visibleColor } from "./color.ts";
 import type { ModelCost } from "./cost.ts";
 import type { Confidence } from "./data/types.ts";
 import type { View } from "./view.ts";
 
 const UNCERTAIN: ReadonlySet<Confidence> = new Set(["low", "preliminary", "assumed"]);
 const FEW_USERS = 100;
-
-const barColor = (labColor: string) => {
-  const [r, g, b] = [1, 3, 5].map((start) => parseInt(labColor.slice(start, start + 2), 16));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 60 ? labColor : "var(--fg-2)";
-};
 
 type Props = {
   rows: ModelCost[];
@@ -20,7 +16,7 @@ export function CostChart({ rows, view, max }: Props) {
   return (
     <div className="flex flex-col gap-7">
       {rows.map(({ model, confidence, efforts }) => {
-        const color = barColor(model.color);
+        const color = visibleColor(model.color);
         return (
           <section key={model.id} data-testid="model-row" aria-label={model.name}>
             <header className="mb-2 flex flex-wrap items-baseline gap-x-2">
