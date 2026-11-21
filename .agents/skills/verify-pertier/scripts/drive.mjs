@@ -11,14 +11,15 @@ const usage = `drive.mjs <command>
   open [path]                 navigate to http://localhost:${appPort}<path> and wait for load
   wait <selector> [ms]        wait until a visible element matches
   click <selector>            real mouse click at the element's center
-  type <selector> <text>      click the element, then type text
-  press <key>                 press a key such as Escape or Enter
+  type <selector> <text>      click the element, then replace its text
+  press <key>                 press a key such as Escape, Enter or Backspace
   text <selector>             print the element's innerText
-  count <selector>            print how many elements match
+  count <selector>            print how many visible elements match
   eval <js expression>        print the JSON result of an expression
   shot <file.png>             screenshot the viewport
   close                       close the browser
 
+A selector may end in " :: <text>" to match only visible elements with a line of text equal to <text>.
 Set PERTIER_VIEWPORT=390x844 on every command of a mobile run.`;
 
 const http = (path) => fetch(`http://127.0.0.1:${cdpPort}${path}`).then((r) => r.json());
@@ -63,8 +64,19 @@ const evaluate = async (cdp, expression) => {
   return result.value;
 };
 
+const matches = (selector) => {
+  const [css, text] = selector.split(" :: ");
+  const textMatch =
+    text === undefined
+      ? ""
+      : ` && e.innerText.split("\\n").some((line) => line.trim() === ${JSON.stringify(text)})`;
+  return `[...document.querySelectorAll(${JSON.stringify(css)})].filter((e) => e.getClientRects().length > 0${textMatch})`;
+};
+
+const find = (selector) => `${matches(selector)}[0]`;
+
 const box = (selector) => `(() => {
-  const el = [...document.querySelectorAll(${JSON.stringify(selector)})].find((e) => e.getClientRects().length > 0);
+  const el = ${find(selector)};
   if (!el) return null;
   el.scrollIntoView({ block: "center", inline: "center" });
   const r = el.getBoundingClientRect();
@@ -92,9 +104,17 @@ const keys = {
   Enter: { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
   Escape: { key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 },
   Tab: { key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 },
+  Backspace: { key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 },
   ArrowDown: { key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 },
   ArrowUp: { key: "ArrowUp", code: "ArrowUp", windowsVirtualKeyCode: 38 },
   "/": { key: "/", code: "Slash", windowsVirtualKeyCode: 191, text: "/" },
+};
+
+const pressKey = async (cdp, name) => {
+  const key = keys[name];
+  if (!key) throw new Error(`Unknown key ${name}. Known: ${Object.keys(keys).join(", ")}`);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", ...key });
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...key });
 };
 
 const run = async () => {
@@ -140,29 +160,24 @@ const run = async () => {
         return;
       case "type":
         await click(cdp, args[0]);
-        await cdp.send("Input.insertText", { text: args[1] });
+        await evaluate(cdp, "document.activeElement.select?.()");
+        if (args[1]) await cdp.send("Input.insertText", { text: args[1] });
+        else await pressKey(cdp, "Backspace");
         await sleep(150);
         console.log("typed into", args[0]);
         return;
       case "press": {
-        const key = keys[args[0]];
-        if (!key) throw new Error(`Unknown key ${args[0]}. Known: ${Object.keys(keys).join(", ")}`);
-        await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", ...key });
-        await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...key });
+        await pressKey(cdp, args[0]);
         await sleep(150);
         console.log("pressed", args[0]);
         return;
       }
       case "text":
         await waitFor(cdp, args[0]);
-        console.log(
-          await evaluate(cdp, `document.querySelector(${JSON.stringify(args[0])}).innerText`),
-        );
+        console.log(await evaluate(cdp, `${find(args[0])}.innerText`));
         return;
       case "count":
-        console.log(
-          await evaluate(cdp, `document.querySelectorAll(${JSON.stringify(args[0])}).length`),
-        );
+        console.log(await evaluate(cdp, `${matches(args[0])}.length`));
         return;
       case "eval":
         console.log(JSON.stringify(await evaluate(cdp, args.join(" ")), null, 2));
