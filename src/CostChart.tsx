@@ -13,19 +13,10 @@ const barColor = (labColor: string) => {
 type Props = {
   rows: ModelCost[];
   view: View;
+  max: number;
 };
 
-export function CostChart({ rows, view }: Props) {
-  if (rows.length === 0) {
-    return (
-      <p className="py-16 text-center text-sm text-fg-3">
-        No model on this plan has the reasoning efforts you picked.
-      </p>
-    );
-  }
-
-  const max = Math.max(...rows.flatMap((row) => row.efforts.map(view.measure)));
-
+export function CostChart({ rows, view, max }: Props) {
   return (
     <div className="flex flex-col gap-7">
       {rows.map(({ model, confidence, efforts }) => {
