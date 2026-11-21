@@ -1,0 +1,69 @@
+---
+name: verify-pertier
+description: Drive the pertier web app (a static Vite + React page that shows what each AI model costs per turn on a chosen subscription tier) in a headless browser and capture proof. Use to verify any user-visible change to pertier, to reproduce a UI bug, or before filing a PR.
+---
+
+# Verify pertier
+
+pertier is one static web page. The only surface is the browser UI. There is no backend, no auth and no database. The page reads `src/data/pertier.json`, which `scripts/refresh-data.ts` writes from the mypriors.com snapshot. Everything below runs from the repo root.
+
+## Launch
+
+```bash
+.agents/skills/verify-pertier/scripts/launch.sh
+```
+
+It starts `vp dev` on `127.0.0.1:5199` and a headless Edge with its own profile, then relays CDP to `127.0.0.1:9339`. Ready when it prints `ready app=http://localhost:5199/ cdp=127.0.0.1:9339`. Override the ports with `PERTIER_APP_PORT` and `PERTIER_CDP_PORT`, and pass the same values to every later command. With different ports, two instances run side by side. It refuses to start while `.verify/dev.pid` exists, so run cleanup first.
+
+## Doctor
+
+```bash
+.agents/skills/verify-pertier/scripts/doctor.sh
+```
+
+Read-only. Every line must say `ok`: the dev server pid is alive, the port serves the `pertier` page, the relay pid is alive, the browser answers over CDP and it has a page target. Run it first whenever a drive command fails.
+
+## Drive
+
+`scripts/drive.mjs` sends raw CDP commands. Each call is one action, and clicks and typing go through real mouse and keyboard events.
+
+```bash
+D=".agents/skills/verify-pertier/scripts/drive.mjs"
+node $D open /                         # navigate, wait for load, print the URL
+node $D wait '[data-testid="x"]'       # wait for a visible match
+node $D click 'button[aria-pressed]'   # real click at the element center
+node $D type 'input[type=search]' opus # click, then type
+node $D press Escape                   # Enter, Escape, Tab, ArrowUp, ArrowDown, /
+node $D text main                      # print innerText
+node $D count '[data-testid="row"]'    # print the number of matches
+node $D eval 'location.search'         # print a JSON value
+node $D shot .verify/evidence/<run>/name.png
+```
+
+For a phone-width check, set `PERTIER_VIEWPORT=390x844` on every command of that run. Each command applies it again because the override ends when the command's CDP session closes.
+
+Selectors come from the feature files in `features/`. Prefer `aria-label`, `aria-pressed`, `data-testid` and visible text over classes.
+
+## Evidence
+
+Save screenshots and command output under `.verify/evidence/<run-name>/`. Git ignores the folder, and cleanup never touches it. A proof must:
+
+- drive the real user path, meaning clicks and typing in the page. Never set React state or localStorage directly.
+- capture the action and the state after it, such as a screenshot after each selection plus the `text` or `count` output that shows the numbers changed.
+- check the numbers against `src/data/pertier.json` when a feature shows computed values. Read the JSON with `node -e` and compare.
+
+## Cleanup
+
+```bash
+.agents/skills/verify-pertier/scripts/cleanup.sh
+```
+
+It closes the browser over CDP, kills the relay and dev server process groups it started from their pid files, then kills any leftover `msedge.exe` whose command line contains `verify-pertier`. It removes the pid and log files and keeps `.verify/evidence/` and the browser profile.
+
+## Machines
+
+Proven on WSL (Ubuntu). There the scripts start Microsoft Edge on Windows, headless, with a profile under `%LOCALAPPDATA%\verify-pertier\profile`. Read [wsl.md](wsl.md) when a WSL launch or cleanup fails. On plain Linux `launch.sh` exits with a message, because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
+
+## Features
+
+[features/README.md](features/README.md) lists every user-facing feature and how to prove it.
