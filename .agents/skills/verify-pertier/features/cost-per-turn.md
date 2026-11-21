@@ -27,8 +27,8 @@ node $D eval '[...document.querySelectorAll("[data-testid=model-row] h3")].map((
 node $D shot .verify/evidence/<run>/cost-per-turn.png
 ```
 
-Proof: the number of model rows equals the model count from `expected.mjs`. Each value shown equals `planUsdPerTurn` from `expected.mjs`, which rounds the way the page does. The Fable 5.2 row is there. The first model in the list has the smallest `planUsdPerTurn` among the shown efforts.
+Proof: the number of model rows equals the model count from `expected.mjs`. Each value shown equals `planUsdPerTurn` from `expected.mjs` at the same precision. The Fable 5.2 row is there. The first model in the list has the smallest `planUsdPerTurn` among the shown efforts.
 
 ## Gotchas
 
-- The page shows values under $1 to two significant figures and values of $1 or more to two decimals. `expected.mjs` rounds the same way.
+- The page shows values under $1 to two significant figures and values of $1 or more to two decimals. `expected.mjs` rounds to the same precision, but it can differ by one in the last digit on an exact half.

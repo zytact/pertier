@@ -12,7 +12,7 @@ const usage = `drive.mjs <command>
   wait <selector> [ms]        wait until a visible element matches
   click <selector>            real mouse click at the element's center
   type <selector> <text>      click the element, then replace its text
-  press <key>                 press a key such as Escape or Enter
+  press <key>                 press a key such as Escape, Enter or Backspace
   text <selector>             print the element's innerText
   count <selector>            print how many visible elements match
   eval <js expression>        print the JSON result of an expression
@@ -104,9 +104,17 @@ const keys = {
   Enter: { key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
   Escape: { key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 },
   Tab: { key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 },
+  Backspace: { key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 },
   ArrowDown: { key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 },
   ArrowUp: { key: "ArrowUp", code: "ArrowUp", windowsVirtualKeyCode: 38 },
   "/": { key: "/", code: "Slash", windowsVirtualKeyCode: 191, text: "/" },
+};
+
+const pressKey = async (cdp, name) => {
+  const key = keys[name];
+  if (!key) throw new Error(`Unknown key ${name}. Known: ${Object.keys(keys).join(", ")}`);
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", ...key });
+  await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...key });
 };
 
 const run = async () => {
@@ -154,21 +162,12 @@ const run = async () => {
         await click(cdp, args[0]);
         await evaluate(cdp, "document.activeElement.select?.()");
         if (args[1]) await cdp.send("Input.insertText", { text: args[1] });
-        else
-          await cdp.send("Input.dispatchKeyEvent", {
-            type: "keyDown",
-            key: "Backspace",
-            code: "Backspace",
-            windowsVirtualKeyCode: 8,
-          });
+        else await pressKey(cdp, "Backspace");
         await sleep(150);
         console.log("typed into", args[0]);
         return;
       case "press": {
-        const key = keys[args[0]];
-        if (!key) throw new Error(`Unknown key ${args[0]}. Known: ${Object.keys(keys).join(", ")}`);
-        await cdp.send("Input.dispatchKeyEvent", { type: "keyDown", ...key });
-        await cdp.send("Input.dispatchKeyEvent", { type: "keyUp", ...key });
+        await pressKey(cdp, args[0]);
         await sleep(150);
         console.log("pressed", args[0]);
         return;
