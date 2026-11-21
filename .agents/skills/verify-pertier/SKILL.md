@@ -5,7 +5,7 @@ description: Drive the pertier web app (a static Vite + React page that shows wh
 
 # Verify pertier
 
-pertier is one static web page. The only surface is the browser UI. There is no backend, no auth and no database. The page reads `src/data/pertier.json`, which `scripts/refresh-data.ts` writes from the mypriors.com snapshot. Everything below runs from the repo root.
+pertier is one static web page. The only surface is the browser UI. There is no backend, no auth and no database. The page reads `src/data/generated.ts`, which `pnpm refresh` (`scripts/refresh-data.ts`) generates from the mypriors.com snapshot. Everything below runs from the repo root.
 
 ## Launch
 
@@ -31,11 +31,12 @@ Read-only. Every line must say `ok`: the dev server pid is alive, the port serve
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
 node $D open /                         # navigate, wait for load, print the URL
 node $D wait '[data-testid="x"]'       # wait for a visible match
+node $D click 'aside button :: Claude Ultra'  # " :: text" keeps matches with a line equal to it
 node $D click 'button[aria-pressed]'   # real click at the element center
-node $D type 'input[type=search]' opus # click, then type
+node $D type 'input[type=search]' opus # click, then replace the field's text
 node $D press Escape                   # Enter, Escape, Tab, ArrowUp, ArrowDown, /
 node $D text main                      # print innerText
-node $D count '[data-testid="row"]'    # print the number of matches
+node $D count '[data-testid="row"]'    # print the number of visible matches
 node $D eval 'location.search'         # print a JSON value
 node $D shot .verify/evidence/<run>/name.png
 ```
@@ -50,7 +51,7 @@ Save screenshots and command output under `.verify/evidence/<run-name>/`. Git ig
 
 - drive the real user path, meaning clicks and typing in the page. Never set React state or localStorage directly.
 - capture the action and the state after it, such as a screenshot after each selection plus the `text` or `count` output that shows the numbers changed.
-- check the numbers against `src/data/pertier.json` when a feature shows computed values. Read the JSON with `node -e` and compare.
+- check computed numbers against `node .agents/skills/verify-pertier/scripts/expected.mjs "<plan name>"`, which recomputes them from `src/data/generated.ts` without the app's code.
 
 ## Cleanup
 
