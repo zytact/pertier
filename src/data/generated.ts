@@ -1200,6 +1200,26 @@ export const perTier: PerTier = {
       ]
     },
     {
+      "id": "kimi-k3.1",
+      "name": "Kimi K3.1",
+      "lab": "Moonshot",
+      "color": "#5C8A2E",
+      "efforts": [
+        {
+          "effort": "high",
+          "apiUsdPerTurn": 1.1686302000000002,
+          "tokensPerTurn": 4277455,
+          "users": 15
+        },
+        {
+          "effort": "max",
+          "apiUsdPerTurn": 2.7023556,
+          "tokensPerTurn": 11875074,
+          "users": 8
+        }
+      ]
+    },
+    {
       "id": "mimo-v2.6-pro",
       "name": "MiMo V2.6 Pro",
       "lab": "Xiaomi",
@@ -2725,6 +2745,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "OpenCode Go",
+      "modelId": "kimi-k3.1",
+      "confidence": "high",
+      "kind": "perMtok",
+      "usdPerMtok": 0.196
+    },
+    {
+      "plan": "OpenCode Go",
       "modelId": "mimo-v2.6-pro",
       "confidence": "high",
       "kind": "perMtok",
@@ -2795,6 +2822,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "OpenCode Go Plus",
+      "modelId": "kimi-k3.1",
+      "confidence": "high",
+      "kind": "perMtok",
+      "usdPerMtok": 0.196
+    },
+    {
+      "plan": "OpenCode Go Plus",
       "modelId": "mimo-v2.6-pro",
       "confidence": "high",
       "kind": "perMtok",
@@ -2862,6 +2896,13 @@ export const perTier: PerTier = {
       "confidence": "high",
       "kind": "perMtok",
       "usdPerMtok": 0.5650000000000001
+    },
+    {
+      "plan": "OpenCode Go Teams",
+      "modelId": "kimi-k3.1",
+      "confidence": "high",
+      "kind": "perMtok",
+      "usdPerMtok": 0.294
     },
     {
       "plan": "OpenCode Go Teams",

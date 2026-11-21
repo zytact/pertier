@@ -20,7 +20,7 @@ export type Snapshot = typeof Snapshot.infer;
 
 const Confidence = type.enumerated(...CONFIDENCES);
 
-const PlanList = type({
+const PlanPrices = type({
   "plans?": type({
     plan: "string",
     feeUsd: "number > 0",
@@ -28,18 +28,26 @@ const PlanList = type({
     confidence: Confidence,
   }).array(),
   "poolRate?": "number > 0",
+});
+
+export type PlanPrices = typeof PlanPrices.infer;
+
+const PaidPrice = PlanPrices.and({
   "plan?": "string",
-  "feeUsd?": "number >= 0",
-  "value?": "number >= 0",
+  "feeUsd?": "number > 0",
+  "value?": "number > 0",
   "confidence?": Confidence,
 });
 
-export type PlanList = typeof PlanList.infer;
+export type PaidPrice = typeof PaidPrice.infer;
 
-export const PriceDetails = PlanList.and({
-  "paid?": PlanList,
+export const PriceDetails = PlanPrices.and({
+  "paid?": PaidPrice,
   "free?": "boolean",
+  "plan?": "string",
+  "feeUsd?": "number >= 0",
   "ratio?": "number >= 0",
+  "confidence?": Confidence,
 });
 
 export const EffortLevel = type.enumerated(...EFFORTS);
@@ -52,4 +60,8 @@ export const TurnDetails = type({
     written: "number >= 0",
     output: "number >= 0",
   },
-});
+}).narrow(
+  ({ perTurn }, ctx) =>
+    perTurn.fresh + perTurn.cached + perTurn.written + perTurn.output > 0 ||
+    ctx.mustBe("a turn that used tokens"),
+);

@@ -3,7 +3,8 @@ import {
   EffortLevel,
   PriceDetails,
   TurnDetails,
-  type PlanList,
+  type PaidPrice,
+  type PlanPrices,
   type Snapshot,
 } from "./snapshot.ts";
 
@@ -35,38 +36,36 @@ const listing = (feeUsd: number, price: Price): Listing => ({
 
 const planName = (label: string) => label.replace(/ \(assumed same as [^)]*\)$/, "");
 
-const listingsFromPlans = (modelId: string, list: PlanList): Listing[] => {
-  const poolRate = list.poolRate ?? 1;
-  if (list.plans?.length) {
-    return list.plans.map((entry) =>
-      listing(entry.feeUsd, {
-        plan: entry.plan,
-        modelId,
-        confidence: entry.confidence,
-        kind: "perMtok",
-        usdPerMtok: entry.usdPerMtok * poolRate,
-      }),
-    );
-  }
-  if (list.plan && list.feeUsd && list.value && list.confidence) {
-    return [
-      listing(list.feeUsd, {
-        plan: planName(list.plan),
-        modelId,
-        confidence: list.confidence,
-        kind: "perMtok",
-        usdPerMtok: list.value,
-      }),
-    ];
-  }
-  return [];
+const listingsFromPlans = (modelId: string, { plans = [], poolRate = 1 }: PlanPrices) =>
+  plans.map((entry) =>
+    listing(entry.feeUsd, {
+      plan: entry.plan,
+      modelId,
+      confidence: entry.confidence,
+      kind: "perMtok",
+      usdPerMtok: entry.usdPerMtok * poolRate,
+    }),
+  );
+
+const paidListings = (modelId: string, paid: PaidPrice): Listing[] => {
+  const listed = listingsFromPlans(modelId, paid);
+  const { plan, feeUsd, value, confidence } = paid;
+  if (listed.length > 0 || !plan || !feeUsd || !value || !confidence) return listed;
+  return [
+    listing(feeUsd, {
+      plan: planName(plan),
+      modelId,
+      confidence,
+      kind: "perMtok",
+      usdPerMtok: value,
+    }),
+  ];
 };
 
 const listingsFor = (modelId: string, details: object): Listing[] => {
-  const { free, paid, ratio, ...measured } = PriceDetails.assert(details);
-  if (free) return paid ? listingsFromPlans(modelId, paid) : [];
-  const listed = listingsFromPlans(modelId, measured);
-  const { plan, feeUsd, confidence } = measured;
+  const { free, paid, ratio, plan, feeUsd, confidence, ...prices } = PriceDetails.assert(details);
+  if (free) return paid ? paidListings(modelId, paid) : [];
+  const listed = listingsFromPlans(modelId, prices);
   if (listed.length > 0 || !plan || !feeUsd || !confidence || !ratio) return listed;
   return [listing(feeUsd, { plan, modelId, confidence, kind: "apiShare", apiShare: ratio })];
 };

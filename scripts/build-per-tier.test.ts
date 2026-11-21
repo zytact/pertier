@@ -109,6 +109,11 @@ test("scales a shared pool's token price and reads a single paid price", () => {
   ]);
 });
 
+test("rejects a turn that used no tokens", () => {
+  const snapshot = snapshotWith([price("gpt@high", { plans: [pro500] }), turn("gpt@high", 1, 0)]);
+  expect(() => buildPerTier(snapshot)).toThrow(/used tokens/);
+});
+
 test("rejects a model priced twice on one plan", () => {
   const snapshot = snapshotWith([
     price("gpt@high", { plans: [pro500] }),
