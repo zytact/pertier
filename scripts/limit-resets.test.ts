@@ -35,17 +35,20 @@ test("adds a whole week for each reset on top of the weekly limits", () => {
   expect(resets.boost).toBeCloseTo(1 + 2 / (30 / 7));
 });
 
-test("adds only the remaining part of the week when a reset restarts it", () => {
-  const [resets] = limitResets(
-    snapshotWith("openai", [
-      reset("2026-11-08"),
-      reset("2026-11-10"),
-      reset("2026-11-20", { kind: "banked" }),
-    ]),
-  );
-  expect(resets.count).toBe(3);
-  expect(resets.boost).toBeCloseTo(1 + (0.5 + (1 - 2 / 7) + 0.5) / (30 / 7));
-});
+test.each(["openai", "google"])(
+  "adds only the remaining part of the week when a %s reset restarts it",
+  (labId) => {
+    const [resets] = limitResets(
+      snapshotWith(labId, [
+        reset("2026-11-08"),
+        reset("2026-11-10"),
+        reset("2026-11-20", { kind: "banked" }),
+      ]),
+    );
+    expect(resets.count).toBe(3);
+    expect(resets.boost).toBeCloseTo(1 + (0.5 + (1 - 2 / 7) + 0.5) / (30 / 7));
+  },
+);
 
 test("gives Fable models the whole of a Fable-only grant", () => {
   const [resets] = limitResets(

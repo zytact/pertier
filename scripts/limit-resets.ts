@@ -6,7 +6,7 @@ const WINDOW_DAYS = 30;
 const WEEKS_IN_WINDOW = WINDOW_DAYS / 7;
 
 type Clock = "fixed" | "restart";
-const CLOCKS: Record<string, Clock> = { openai: "restart" };
+const CLOCKS: Record<string, Clock> = { openai: "restart", google: "restart" };
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
