@@ -16,6 +16,15 @@ const boostFor = (modelId) =>
 
 const asShown = (usd) => Number(usd < 1 ? usd.toPrecision(2) : usd.toFixed(2));
 
+const taskColumns = (effort, share) => {
+  if (effort.apiUsdPerTask === null) return { planUsdPerTask: "-", tasksPerMonth: "-" };
+  const planUsdPerTask = effort.apiUsdPerTask * share;
+  return {
+    planUsdPerTask: asShown(planUsdPerTask),
+    tasksPerMonth: Math.round(plan.feeUsd / planUsdPerTask),
+  };
+};
+
 const rows = perTier.prices
   .filter((price) => price.plan === plan.name)
   .flatMap((price) => {
@@ -31,6 +40,7 @@ const rows = perTier.prices
         planUsdPerTurn: asShown(planUsdPerTurn),
         turnsPerMonth: Math.round(plan.feeUsd / planUsdPerTurn),
         apiUsdPerTurn: asShown(effort.apiUsdPerTurn),
+        ...taskColumns(effort, planUsdPerTurn / effort.apiUsdPerTurn),
       };
     });
   });

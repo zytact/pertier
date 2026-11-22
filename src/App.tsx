@@ -77,6 +77,7 @@ export default function App() {
     .map((plan) => ({
       plan,
       rows: costsOnPlan(data, plan, {
+        unit: view.unit,
         efforts: shownEfforts,
         models: models.selected,
         countResets,
@@ -250,8 +251,9 @@ export default function App() {
               <a href="https://mypriors.com/subsidies" className="text-fg-2 hover:text-fg">
                 Priors
               </a>{" "}
-              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry and plan
-              allowances from Real API Pricing.
+              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry,
+              FrontierCode 2.0 task costs from Artificial Analysis, and plan allowances from Real
+              API Pricing.
               {data.resets.length > 0 && " Limit resets from "}
               {data.resets.map((entry, index) => (
                 <span key={entry.seller}>
@@ -264,8 +266,8 @@ export default function App() {
               {data.resets.length > 0 && "."}
             </p>
             <p>
-              A plan's cost per turn assumes you use the whole allowance, so the real figure is
-              never lower.
+              A plan's cost per turn or task assumes you use the whole allowance, so the real figure
+              is never lower.
             </p>
           </footer>
         </main>
