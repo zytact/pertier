@@ -2993,6 +2993,8 @@ export const perTier: PerTier = {
   "resets": [
     {
       "seller": "Anthropic",
+      "source": "claude-resets.com",
+      "sourceUrl": "https://claude-resets.com/data/resets.json",
       "count": 2,
       "boost": 1.35,
       "boostByModel": {
@@ -3006,6 +3008,8 @@ export const perTier: PerTier = {
     },
     {
       "seller": "OpenAI",
+      "source": "OpenTheRank Codex reset tracker",
+      "sourceUrl": "https://opentherank.com/codex-reset",
       "count": 6,
       "boost": 1.897925124228395,
       "boostByModel": {}

@@ -34,7 +34,16 @@ const data: PerTier = {
     { plan: "Big", modelId: "cheap", confidence: "low", kind: "perMtok", usdPerMtok: 0.05 },
     { plan: "Small", modelId: "cheap", confidence: "medium", kind: "apiShare", apiShare: 0.1 },
   ],
-  resets: [{ seller: "Lab", count: 3, boost: 2, boostByModel: { pricey: 4 } }],
+  resets: [
+    {
+      seller: "Lab",
+      source: "Tracker",
+      sourceUrl: "https://example.com/resets",
+      count: 3,
+      boost: 2,
+      boostByModel: { pricey: 4 },
+    },
+  ],
 };
 
 describe("costsOnPlan", () => {

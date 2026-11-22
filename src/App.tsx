@@ -5,7 +5,7 @@ import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type EffortLevel } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
-import { formatFee, formatMultiple } from "./format.ts";
+import { formatFee } from "./format.ts";
 import { readParams, useUrlSelection, writeParams } from "./selection.ts";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 import { VIEWS, type View } from "./view.ts";
@@ -203,7 +203,7 @@ export default function App() {
                   {data.resets
                     .map(
                       (entry) =>
-                        `${entry.seller} reset ${entry.count} times, so its plans go ${formatMultiple(entry.boost)} as far`,
+                        `${entry.seller} granted ${entry.count} early ${entry.count === 1 ? "reset" : "resets"}, so its plans go ${entry.boost.toFixed(2)}x as far`,
                     )
                     .join("; ")}
                   . No lab announces a reset in advance, so this bets the next 30 days look like the
@@ -242,8 +242,16 @@ export default function App() {
                 Priors
               </a>{" "}
               (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry, plan
-              allowances from Real API Pricing, and limit resets from claude-resets.com and
-              OpenTheRank's Codex reset tracker.
+              allowances from Real API Pricing, and limit resets from{" "}
+              {data.resets.map((entry, index) => (
+                <span key={entry.source}>
+                  {index > 0 && " and "}
+                  <a href={entry.sourceUrl} className="text-fg-2 hover:text-fg">
+                    {entry.source}
+                  </a>
+                </span>
+              ))}
+              .
             </p>
             <p>
               A plan's cost per turn assumes you use the whole allowance, so the real figure is

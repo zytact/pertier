@@ -2,7 +2,7 @@ import { type } from "arktype";
 import { CONFIDENCES, EFFORTS } from "../src/data/types.ts";
 
 const ResetEvent = type({
-  at: "string",
+  at: "string.date.iso.parse",
   kind: "'reset' | 'banked' | 'both'",
   "scope?": "string",
   "refills?": "'fable'",
@@ -23,7 +23,12 @@ export const Snapshot = type({
       value: "number | null",
       "details?": "object",
     }).array(),
-    "planResets?": type({ labId: "string", events: ResetEvent.array() }).array(),
+    "planResets?": type({
+      labId: "string",
+      source: "string",
+      url: "string.url",
+      events: ResetEvent.array(),
+    }).array(),
   },
 });
 

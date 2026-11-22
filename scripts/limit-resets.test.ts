@@ -12,11 +12,11 @@ const snapshotWith = (labId: string, events: ResetEvent[]): Snapshot["snapshot"]
   ],
   variants: [],
   observations: [],
-  planResets: [{ labId, events }],
+  planResets: [{ labId, source: "Tracker", url: "https://example.com/resets", events }],
 });
 
 const reset = (at: string, extra: Partial<ResetEvent> = {}): ResetEvent => ({
-  at: `${at}T00:00:00Z`,
+  at: new Date(`${at}T00:00:00Z`),
   kind: "reset",
   scope: "all",
   ...extra,

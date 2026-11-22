@@ -4,42 +4,46 @@ import type { ResetEvent, Snapshot } from "./snapshot.ts";
 const DAY_MS = 86_400_000;
 const WINDOW_DAYS = 30;
 const WEEKS_IN_WINDOW = WINDOW_DAYS / 7;
-const LABS_WHOSE_RESET_RESTARTS_THE_WEEK = new Set(["openai"]);
+
+type Clock = "fixed" | "restart";
+const CLOCKS: Record<string, Clock> = { openai: "restart" };
 
 const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
-const weeksGranted = (events: ResetEvent[], now: number, restartsWeek: boolean) => {
+const weeksGranted = (events: ResetEvent[], now: number, clock: Clock) => {
   const reachesEveryone = events.filter((event) => !/affected/i.test(event.scope ?? ""));
-  const inWindow = (at: number) => at > now - WINDOW_DAYS * DAY_MS && at <= now;
+  const inWindow = (event: ResetEvent) =>
+    event.at.getTime() > now - WINDOW_DAYS * DAY_MS && event.at.getTime() <= now;
 
   const resetTimes = reachesEveryone
     .filter((event) => event.kind !== "banked")
-    .map((event) => Date.parse(event.at))
+    .map((event) => event.at.getTime())
     .toSorted((a, b) => a - b);
   const fromResets = sum(
-    resetTimes.filter(inWindow).map((at) => {
-      if (!restartsWeek) return 1;
-      const previous = resetTimes.findLast((earlier) => earlier < at);
-      if (previous === undefined) return 0.5;
-      return 1 - (((at - previous) / DAY_MS) % 7) / 7;
-    }),
+    reachesEveryone
+      .filter((event) => event.kind !== "banked" && inWindow(event))
+      .map(({ at }) => {
+        if (clock === "fixed") return 1;
+        const previous = resetTimes.findLast((earlier) => earlier < at.getTime());
+        if (previous === undefined) return 0.5;
+        return 1 - (((at.getTime() - previous) / DAY_MS) % 7) / 7;
+      }),
   );
 
-  const banked = reachesEveryone.filter(
-    (event) => event.kind !== "reset" && inWindow(Date.parse(event.at)),
-  );
-  const fromBanked = (forFable: boolean) =>
+  const grants = reachesEveryone.filter((event) => event.kind !== "reset" && inWindow(event));
+  const fromGrants = (model: "fable" | "other") =>
     sum(
-      banked.map((event) =>
-        event.refills === "fable" ? (forFable ? 1 : 0.5) : restartsWeek ? 0.5 : 1,
-      ),
+      grants.map((event) => {
+        if (event.refills === "fable") return model === "fable" ? 1 : 0.5;
+        return clock === "fixed" ? 1 : 0.5;
+      }),
     );
 
   return {
-    count: reachesEveryone.filter((event) => inWindow(Date.parse(event.at))).length,
-    weeks: fromResets + fromBanked(false),
-    fableWeeks: banked.some((event) => event.refills === "fable")
-      ? fromResets + fromBanked(true)
+    count: reachesEveryone.filter(inWindow).length,
+    weeks: fromResets + fromGrants("other"),
+    fableWeeks: grants.some((event) => event.refills === "fable")
+      ? fromResets + fromGrants("fable")
       : undefined,
   };
 };
@@ -55,15 +59,13 @@ export const limitResets = ({
 }: Snapshot["snapshot"]): LimitResets[] => {
   const now = Date.parse(generatedAt ?? `${date}T23:59:59Z`);
   const labNames = new Map(labs.map((lab) => [lab.id, lab.name]));
-  return planResets.map(({ labId, events }) => {
-    const { count, weeks, fableWeeks } = weeksGranted(
-      events,
-      now,
-      LABS_WHOSE_RESET_RESTARTS_THE_WEEK.has(labId),
-    );
+  return planResets.map(({ labId, source, url, events }) => {
+    const { count, weeks, fableWeeks } = weeksGranted(events, now, CLOCKS[labId] ?? "fixed");
     const fableBoost = fableWeeks === undefined ? undefined : boostFrom(fableWeeks);
     return {
       seller: labNames.get(labId) ?? labId,
+      source,
+      sourceUrl: url,
       count,
       boost: boostFrom(weeks),
       boostByModel:
