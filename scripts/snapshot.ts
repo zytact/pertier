@@ -21,6 +21,7 @@ export const Snapshot = type({
       benchmarkId: "string",
       "variantId?": "string",
       value: "number | null",
+      "costUsd?": "number",
       "details?": "object",
     }).array(),
     "planResets?": type({

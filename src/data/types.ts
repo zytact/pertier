@@ -18,6 +18,7 @@ export type Confidence = (typeof CONFIDENCES)[number];
 export type Effort = {
   effort: EffortLevel;
   apiUsdPerTurn: number;
+  apiUsdPerTask: number | null;
   tokensPerTurn: number;
   users: number;
 };
