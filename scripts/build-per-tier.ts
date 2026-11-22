@@ -7,6 +7,7 @@ import {
   type PlanPrices,
   type Snapshot,
 } from "./snapshot.ts";
+import { limitResets } from "./limit-resets.ts";
 
 const SUBSCRIPTION_PRICE = "subscription-token-price";
 const COST_PER_TURN = "t3-cost-per-turn";
@@ -105,6 +106,13 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
   if (duplicates.length > 0) throw new Error(`Priced twice: ${duplicates.join(", ")}`);
 
   const pricedModelIds = new Set(listings.map(({ price }) => price.modelId));
+  const sellers = new Set(listings.map(({ plan }) => plan.seller));
+  const resets = limitResets(snapshot);
+  const unmatched = resets.filter((entry) => !sellers.has(entry.seller));
+  if (unmatched.length > 0)
+    throw new Error(
+      `Limit resets for a seller with no plan: ${unmatched.map((entry) => entry.seller).join(", ")}`,
+    );
 
   return {
     snapshotDate: snapshot.date,
@@ -129,5 +137,6 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
     prices: listings
       .map(({ price }) => price)
       .toSorted((a, b) => a.plan.localeCompare(b.plan) || a.modelId.localeCompare(b.modelId)),
+    resets,
   };
 };

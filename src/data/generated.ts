@@ -2989,5 +2989,30 @@ export const perTier: PerTier = {
       "kind": "perMtok",
       "usdPerMtok": 0.058436611
     }
+  ],
+  "resets": [
+    {
+      "seller": "Anthropic",
+      "source": "claude-resets.com",
+      "sourceUrl": "https://claude-resets.com/data/resets.json",
+      "count": 2,
+      "boost": 1.35,
+      "boostByModel": {
+        "claude-fable-1": 1.4666666666666668,
+        "claude-fable-5": 1.4666666666666668,
+        "claude-fable-5.0": 1.4666666666666668,
+        "claude-fable-5.1": 1.4666666666666668,
+        "claude-fable-5.2": 1.4666666666666668,
+        "claude-fable-5.5": 1.4666666666666668
+      }
+    },
+    {
+      "seller": "OpenAI",
+      "source": "OpenTheRank Codex reset tracker",
+      "sourceUrl": "https://opentherank.com/codex-reset",
+      "count": 6,
+      "boost": 1.897925124228395,
+      "boostByModel": {}
+    }
   ]
 };

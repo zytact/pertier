@@ -2,7 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type PerTier } from "./data/types.ts";
 
-const all = { efforts: new Set(EFFORTS), models: new Set(["cheap", "pricey"]) };
+const all = { efforts: new Set(EFFORTS), models: new Set(["cheap", "pricey"]), countResets: false };
 
 const data: PerTier = {
   snapshotDate: "2026-11-21",
@@ -34,6 +34,16 @@ const data: PerTier = {
     { plan: "Big", modelId: "cheap", confidence: "low", kind: "perMtok", usdPerMtok: 0.05 },
     { plan: "Small", modelId: "cheap", confidence: "medium", kind: "apiShare", apiShare: 0.1 },
   ],
+  resets: [
+    {
+      seller: "Lab",
+      source: "Tracker",
+      sourceUrl: "https://example.com/resets",
+      count: 3,
+      boost: 2,
+      boostByModel: { pricey: 4 },
+    },
+  ],
 };
 
 describe("costsOnPlan", () => {
@@ -49,6 +59,15 @@ describe("costsOnPlan", () => {
     const [cheap] = costsOnPlan(data, data.plans[0], all);
     expect(cheap.efforts[1].planUsdPerTurn).toBeCloseTo(0.1);
     expect(cheap.efforts[1].subsidy).toBeCloseTo(10);
+  });
+
+  test("stretches the allowance by the seller's reset boost when resets count", () => {
+    const rows = costsOnPlan(data, data.plans[1], { ...all, countResets: true });
+    const cheap = rows.find((row) => row.model.id === "cheap");
+    const pricey = rows.find((row) => row.model.id === "pricey");
+    expect(cheap?.efforts[1].planUsdPerTurn).toBeCloseTo(0.005);
+    expect(cheap?.efforts[1].subsidy).toBeCloseTo(200);
+    expect(pricey?.efforts[0].turnsPerMonth).toBeCloseTo(200_000);
   });
 
   test("sorts by the cheapest effort that is shown", () => {

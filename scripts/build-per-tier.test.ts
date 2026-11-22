@@ -129,6 +129,14 @@ test("rejects an effort level the page does not know", () => {
   expect(() => buildPerTier(snapshot)).toThrow(/turbo/);
 });
 
+test("rejects limit resets that match no plan's seller", () => {
+  const snapshot = snapshotWith([price("gpt@high", { plans: [pro500] }), turn("gpt@high", 1, 1)]);
+  snapshot.snapshot.planResets = [
+    { labId: "lab", source: "Tracker", url: "https://example.com/resets", events: [] },
+  ];
+  expect(() => buildPerTier(snapshot)).toThrow("Limit resets for a seller with no plan: Lab");
+});
+
 test("sellerOf maps plan names to who sells them", () => {
   expect(sellerOf("阿里云百炼 Token Plan Pro (¥312)")).toBe("Alibaba");
   expect(sellerOf("Ollama Max")).toBe("Ollama");

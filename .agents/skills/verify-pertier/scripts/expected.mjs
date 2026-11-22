@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { perTier } from "../../../../src/data/generated.ts";
 
-const [planName] = process.argv.slice(2);
+const [planName, flag] = process.argv.slice(2);
 const plan = perTier.plans.find((entry) => entry.name === planName);
 if (!plan) {
   console.error(
@@ -9,6 +9,10 @@ if (!plan) {
   );
   process.exit(2);
 }
+
+const resets = perTier.resets.find((entry) => entry.seller === plan.seller);
+const boostFor = (modelId) =>
+  flag === "--resets" && resets ? (resets.boostByModel[modelId] ?? resets.boost) : 1;
 
 const asShown = (usd) => Number(usd < 1 ? usd.toPrecision(2) : usd.toFixed(2));
 
@@ -18,9 +22,9 @@ const rows = perTier.prices
     const model = perTier.models.find((entry) => entry.id === price.modelId);
     return model.efforts.map((effort) => {
       const planUsdPerTurn =
-        price.kind === "perMtok"
+        (price.kind === "perMtok"
           ? (effort.tokensPerTurn * price.usdPerMtok) / 1e6
-          : effort.apiUsdPerTurn * price.apiShare;
+          : effort.apiUsdPerTurn * price.apiShare) / boostFor(model.id);
       return {
         model: model.name,
         effort: effort.effort,
