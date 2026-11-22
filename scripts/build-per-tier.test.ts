@@ -45,7 +45,6 @@ test("joins plan prices from every place the snapshot keeps them", () => {
       }),
       turn("gpt@high", 1.5, 10),
       turn("gpt@low", 0.5, 4),
-      { benchmarkId: "aa-cost-per-task-index", variantId: "gpt@high", value: 3 },
       turn("flash@high", 0.1, 5),
       turn("fable@high", 3, 7),
       turn("unpriced@high", 9, 1),
@@ -57,12 +56,7 @@ test("joins plan prices from every place the snapshot keeps them", () => {
     ["ChatGPT Pro 500", "OpenAI"],
   ]);
   expect(perTier.models.map((model) => model.id)).toEqual(["fable", "flash", "gpt"]);
-  expect(
-    perTier.models[2].efforts.map(({ effort, apiUsdPerTask }) => [effort, apiUsdPerTask]),
-  ).toEqual([
-    ["low", null],
-    ["high", 3],
-  ]);
+  expect(perTier.models[2].efforts.map((effort) => effort.effort)).toEqual(["low", "high"]);
   expect(perTier.prices).toContainEqual({
     plan: "ChatGPT Pro 500",
     modelId: "flash",

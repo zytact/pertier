@@ -62,11 +62,7 @@ export default function App() {
     .filter((plan) => plans.selected.has(plan.name))
     .map((plan) => ({
       plan,
-      rows: costsOnPlan(data, plan, {
-        unit: view.unit,
-        efforts: shownEfforts,
-        models: models.selected,
-      }),
+      rows: costsOnPlan(data, plan, { efforts: shownEfforts, models: models.selected }),
     }))
     .filter(({ rows }) => rows.length > 0);
   const max = Math.max(
@@ -206,12 +202,12 @@ export default function App() {
               <a href="https://mypriors.com/subsidies" className="text-fg-2 hover:text-fg">
                 Priors
               </a>{" "}
-              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry, cost per
-              task from Artificial Analysis, and plan allowances from Real API Pricing.
+              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry and plan
+              allowances from Real API Pricing.
             </p>
             <p>
-              A plan's cost per turn or task assumes you use the whole allowance, so the real figure
-              is never lower.
+              A plan's cost per turn assumes you use the whole allowance, so the real figure is
+              never lower.
             </p>
           </footer>
         </main>
