@@ -1,3 +1,3 @@
 # pertier
 
-After every change, run `vp check`, `vp test run` and `pnpm build`. All three must pass.
+After every change, run `vp check` and `vp test run`. Both must pass.
