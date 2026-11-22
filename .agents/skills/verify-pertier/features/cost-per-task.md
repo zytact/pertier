@@ -28,9 +28,9 @@ node $D shot .verify/evidence/<run>/cost-per-task.png
 node $D click 'nav[aria-label="Views"] button :: Tasks per month'
 node $D text '[data-testid="model-row"] :: Opus 5.5'
 node $D open '/?plan=Claude+Ultra&view=tasks'
+node $D eval 'document.querySelector("nav[aria-label=Views] button[aria-pressed=true]").textContent'
 node $D open '/?plan=Claude+Ultra&view=tasks&resets=on'
 node $D text '[data-testid="model-row"] :: Opus 5.5'
-node $D eval 'document.querySelector("nav[aria-label=Views] button[aria-pressed=true]").textContent'
 ```
 
 Proof: the URL holds `view=task`. The models listed are exactly those whose `planUsdPerTask` in `expected.mjs` is not `-`. Opus 5.5's values match `planUsdPerTask`, and on "Tasks per month" they match `tasksPerMonth` in compact form. In the 2026-11-22 snapshot, Opus 5.5 low reads `$0.011` and `17.8K`. Opening `view=tasks` presses "Tasks per month". With `resets=on`, Opus 5.5's values match `tasksPerMonth` from `expected.mjs "Claude Ultra" --resets`.
