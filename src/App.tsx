@@ -206,7 +206,7 @@ export default function App() {
                 {view.description} Models are sorted cheapest first within each plan, and every plan
                 shares one scale.
               </p>
-              {countResets && (
+              {countResets && data.resets.length > 0 && (
                 <p data-testid="reset-note" className="max-w-[62ch] text-sm text-fg-2">
                   Counting the early limit resets from the 30 days before the snapshot:{" "}
                   {data.resets

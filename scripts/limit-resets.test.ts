@@ -35,7 +35,7 @@ test("adds a whole week for each reset on top of the weekly limits", () => {
   expect(resets.boost).toBeCloseTo(1 + 2 / (30 / 7));
 });
 
-test("adds only the elapsed part of the week when a reset restarts it", () => {
+test("adds only the remaining part of the week when a reset restarts it", () => {
   const [resets] = limitResets(
     snapshotWith("openai", [
       reset("2026-11-08"),

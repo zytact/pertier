@@ -1,6 +1,6 @@
 # Limit resets
 
-A "Count limit resets" checkbox under "Limits" in the sidebar, off by default. When on, each plan whose seller granted early limit resets in the 30 days before the snapshot gets that much more allowance, so its cost per turn drops and its turns per month rise by the seller's boost. `scripts/limit-resets.ts` computes the boost with Priors' method from the snapshot's `planResets`. Only Anthropic and OpenAI have reset data today. Other plans don't change.
+A "Count limit resets" checkbox under "Limits" in the sidebar, off by default. When on, each plan whose seller granted early limit resets in the 30 days before the snapshot gets that much more allowance, so its cost per turn or task drops and its turns or tasks per month rise by the seller's boost. `scripts/limit-resets.ts` computes the boost with Priors' method from the snapshot's `planResets`. Only Anthropic and OpenAI have reset data today. Other plans don't change.
 
 ## Sub-features
 
