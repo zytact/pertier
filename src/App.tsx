@@ -15,6 +15,7 @@ const efforts = EFFORTS.filter((effort) =>
 );
 
 const allPlans = data.plans.map((plan) => plan.name);
+const resetSellers = new Intl.ListFormat("en-US").format(data.resets.map((entry) => entry.seller));
 const allModels = data.models.map((model) => model.id);
 
 const planItems = data.plans.map((plan) => ({
@@ -102,24 +103,7 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
-          <button
-            type="button"
-            aria-pressed={countResets}
-            onClick={toggleResets}
-            title="Count the early limit resets labs granted in the last 30 days as extra allowance"
-            className="flex h-8 items-center gap-2 rounded-md px-2 text-sm text-fg-2 hover:bg-hover hover:text-fg"
-          >
-            <span
-              aria-hidden
-              className={`relative h-4 w-7 rounded-full transition-colors ${countResets ? "bg-accent" : "bg-line-2"}`}
-            >
-              <span
-                className={`absolute top-0.5 left-0.5 size-3 rounded-full bg-bg transition-transform ${countResets ? "translate-x-3" : ""}`}
-              />
-            </span>
-            Count limit resets
-          </button>
+        <div className="ml-auto">
           <ThemeToggle />
         </div>
       </header>
@@ -165,6 +149,21 @@ export default function App() {
                   );
                 })}
               </div>
+            </section>
+            <section className="flex flex-col gap-1">
+              <h2 className="text-[13px] font-semibold">Limits</h2>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={countResets}
+                  onChange={toggleResets}
+                  className="accent-accent"
+                />
+                Count limit resets
+              </label>
+              <p className="text-xs text-fg-3">
+                Adds the early resets {resetSellers} granted in the last 30 days.
+              </p>
             </section>
             <Checklist
               title="Plans"
