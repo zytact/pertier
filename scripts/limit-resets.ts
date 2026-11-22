@@ -15,19 +15,15 @@ const weeksGranted = (events: ResetEvent[], now: number, clock: Clock) => {
   const inWindow = (event: ResetEvent) =>
     event.at.getTime() > now - WINDOW_DAYS * DAY_MS && event.at.getTime() <= now;
 
-  const resetTimes = reachesEveryone
-    .filter((event) => event.kind !== "banked")
-    .map((event) => event.at.getTime())
-    .toSorted((a, b) => a - b);
+  const resets = reachesEveryone.filter((event) => event.kind !== "banked");
+  const resetTimes = resets.map((event) => event.at.getTime()).toSorted((a, b) => a - b);
   const fromResets = sum(
-    reachesEveryone
-      .filter((event) => event.kind !== "banked" && inWindow(event))
-      .map(({ at }) => {
-        if (clock === "fixed") return 1;
-        const previous = resetTimes.findLast((earlier) => earlier < at.getTime());
-        if (previous === undefined) return 0.5;
-        return 1 - (((at.getTime() - previous) / DAY_MS) % 7) / 7;
-      }),
+    resets.filter(inWindow).map(({ at }) => {
+      if (clock === "fixed") return 1;
+      const previous = resetTimes.findLast((earlier) => earlier < at.getTime());
+      if (previous === undefined) return 0.5;
+      return 1 - (((at.getTime() - previous) / DAY_MS) % 7) / 7;
+    }),
   );
 
   const grants = reachesEveryone.filter((event) => event.kind !== "reset" && inWindow(event));
@@ -57,7 +53,7 @@ export const limitResets = ({
   models,
   planResets = [],
 }: Snapshot["snapshot"]): LimitResets[] => {
-  const now = Date.parse(generatedAt ?? `${date}T23:59:59Z`);
+  const now = (generatedAt ?? new Date(`${date}T23:59:59Z`)).getTime();
   const labNames = new Map(labs.map((lab) => [lab.id, lab.name]));
   return planResets.map(({ labId, source, url, events }) => {
     const { count, weeks, fableWeeks } = weeksGranted(events, now, CLOCKS[labId] ?? "fixed");

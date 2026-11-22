@@ -4,7 +4,7 @@ import type { ResetEvent, Snapshot } from "./snapshot.ts";
 
 const snapshotWith = (labId: string, events: ResetEvent[]): Snapshot["snapshot"] => ({
   date: "2026-11-30",
-  generatedAt: "2026-11-30T00:00:00Z",
+  generatedAt: new Date("2026-11-30T00:00:00Z"),
   labs: [{ id: labId, name: "Seller", color: "#2B2B2B" }],
   models: [
     { id: "claude-opus-5.5", name: "Opus 5.5", labId },

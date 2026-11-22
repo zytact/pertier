@@ -23,7 +23,7 @@ const cheapest = ({ efforts }: ModelCost) =>
 export type Shown = {
   efforts: ReadonlySet<EffortLevel>;
   models: ReadonlySet<string>;
-  resets: boolean;
+  countResets: boolean;
 };
 
 const resetBoost = (data: PerTier, plan: Plan, modelId: string) => {
@@ -38,7 +38,7 @@ export const costsOnPlan = (data: PerTier, plan: Plan, shown: Shown): ModelCost[
     .flatMap((price) => {
       const model = models.get(price.modelId);
       if (!model) return [];
-      const boost = shown.resets ? resetBoost(data, plan, model.id) : 1;
+      const boost = shown.countResets ? resetBoost(data, plan, model.id) : 1;
       const efforts = model.efforts
         .filter((effort) => shown.efforts.has(effort.effort))
         .map((effort) => {

@@ -3,7 +3,7 @@ import { Checklist } from "./Checklist.tsx";
 import { visibleColor } from "./color.ts";
 import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
-import { EFFORTS, type EffortLevel } from "./data/types.ts";
+import { EFFORTS, type EffortLevel, type LimitResets } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
 import { formatFee } from "./format.ts";
 import { readParams, useUrlSelection, writeParams } from "./selection.ts";
@@ -15,6 +15,13 @@ const efforts = EFFORTS.filter((effort) =>
 );
 
 const allPlans = data.plans.map((plan) => plan.name);
+const multiple = (boost: number) => `${boost.toFixed(2)}x`;
+
+const fableNote = (entry: LimitResets) => {
+  const [fableBoost] = Object.values(entry.boostByModel);
+  return fableBoost === undefined ? "" : ` (${multiple(fableBoost)} for Fable models)`;
+};
+
 const resetSellers = new Intl.ListFormat("en-US").format(data.resets.map((entry) => entry.seller));
 const allModels = data.models.map((model) => model.id);
 
@@ -72,7 +79,7 @@ export default function App() {
       rows: costsOnPlan(data, plan, {
         efforts: shownEfforts,
         models: models.selected,
-        resets: countResets,
+        countResets,
       }),
     }))
     .filter(({ rows }) => rows.length > 0);
@@ -150,21 +157,23 @@ export default function App() {
                 })}
               </div>
             </section>
-            <section className="flex flex-col gap-1">
-              <h2 className="text-[13px] font-semibold">Limits</h2>
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  checked={countResets}
-                  onChange={toggleResets}
-                  className="accent-accent"
-                />
-                Count limit resets
-              </label>
-              <p className="text-xs text-fg-3">
-                Adds the early resets {resetSellers} granted in the last 30 days.
-              </p>
-            </section>
+            {data.resets.length > 0 && (
+              <section className="flex flex-col gap-1">
+                <h2 className="text-[13px] font-semibold">Limits</h2>
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={countResets}
+                    onChange={toggleResets}
+                    className="accent-accent"
+                  />
+                  Count limit resets
+                </label>
+                <p className="text-xs text-fg-3">
+                  Adds the early resets {resetSellers} granted in the 30 days before the snapshot.
+                </p>
+              </section>
+            )}
             <Checklist
               title="Plans"
               noun="plan"
@@ -203,7 +212,7 @@ export default function App() {
                   {data.resets
                     .map(
                       (entry) =>
-                        `${entry.seller} granted ${entry.count} early ${entry.count === 1 ? "reset" : "resets"}, so its plans go ${entry.boost.toFixed(2)}x as far`,
+                        `${entry.seller} granted ${entry.count} early ${entry.count === 1 ? "reset" : "resets"}, so its plans go ${multiple(entry.boost)} as far${fableNote(entry)}`,
                     )
                     .join("; ")}
                   . No lab announces a reset in advance, so this bets the next 30 days look like the
@@ -241,17 +250,18 @@ export default function App() {
               <a href="https://mypriors.com/subsidies" className="text-fg-2 hover:text-fg">
                 Priors
               </a>{" "}
-              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry, plan
-              allowances from Real API Pricing, and limit resets from{" "}
+              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry and plan
+              allowances from Real API Pricing.
+              {data.resets.length > 0 && " Limit resets from "}
               {data.resets.map((entry, index) => (
-                <span key={entry.source}>
+                <span key={entry.seller}>
                   {index > 0 && " and "}
                   <a href={entry.sourceUrl} className="text-fg-2 hover:text-fg">
                     {entry.source}
                   </a>
                 </span>
               ))}
-              .
+              {data.resets.length > 0 && "."}
             </p>
             <p>
               A plan's cost per turn assumes you use the whole allowance, so the real figure is

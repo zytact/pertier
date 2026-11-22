@@ -13,7 +13,7 @@ export type ResetEvent = typeof ResetEvent.infer;
 export const Snapshot = type({
   snapshot: {
     date: "string",
-    "generatedAt?": "string",
+    "generatedAt?": "string.date.iso.parse",
     labs: type({ id: "string", name: "string", color: /^#[0-9a-fA-F]{6}$/ }).array(),
     models: type({ id: "string", name: "string", labId: "string" }).array(),
     variants: type({ id: "string", modelId: "string", effort: "string" }).array(),

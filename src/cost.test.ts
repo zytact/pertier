@@ -2,7 +2,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type PerTier } from "./data/types.ts";
 
-const all = { efforts: new Set(EFFORTS), models: new Set(["cheap", "pricey"]), resets: false };
+const all = { efforts: new Set(EFFORTS), models: new Set(["cheap", "pricey"]), countResets: false };
 
 const data: PerTier = {
   snapshotDate: "2026-11-21",
@@ -62,7 +62,7 @@ describe("costsOnPlan", () => {
   });
 
   test("stretches the allowance by the seller's reset boost when resets count", () => {
-    const rows = costsOnPlan(data, data.plans[1], { ...all, resets: true });
+    const rows = costsOnPlan(data, data.plans[1], { ...all, countResets: true });
     const cheap = rows.find((row) => row.model.id === "cheap");
     const pricey = rows.find((row) => row.model.id === "pricey");
     expect(cheap?.efforts[1].planUsdPerTurn).toBeCloseTo(0.005);
