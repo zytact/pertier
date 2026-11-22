@@ -42,9 +42,17 @@ export type Price = {
   confidence: Confidence;
 } & ({ kind: "perMtok"; usdPerMtok: number } | { kind: "apiShare"; apiShare: number });
 
+export type LimitResets = {
+  seller: string;
+  count: number;
+  boost: number;
+  boostByModel: Record<string, number>;
+};
+
 export type PerTier = {
   snapshotDate: string;
   plans: Plan[];
   models: Model[];
   prices: Price[];
+  resets: LimitResets[];
 };

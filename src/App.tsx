@@ -5,7 +5,7 @@ import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type EffortLevel } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
-import { formatFee } from "./format.ts";
+import { formatFee, formatMultiple } from "./format.ts";
 import { readParams, useUrlSelection, writeParams } from "./selection.ts";
 import { ThemeToggle } from "./ThemeToggle.tsx";
 import { VIEWS, type View } from "./view.ts";
@@ -32,10 +32,16 @@ export default function App() {
   );
   const [shownEfforts, setShownEfforts] = useState(() => new Set<EffortLevel>(efforts));
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [countResets, setCountResets] = useState(() => readParams("resets")[0] === "on");
 
   const selectView = (next: View) => {
     setView(next);
     writeParams("view", [next.id]);
+  };
+
+  const toggleResets = () => {
+    setCountResets(!countResets);
+    writeParams("resets", countResets ? [] : ["on"]);
   };
 
   const toggleEffort = (effort: EffortLevel) =>
@@ -62,7 +68,11 @@ export default function App() {
     .filter((plan) => plans.selected.has(plan.name))
     .map((plan) => ({
       plan,
-      rows: costsOnPlan(data, plan, { efforts: shownEfforts, models: models.selected }),
+      rows: costsOnPlan(data, plan, {
+        efforts: shownEfforts,
+        models: models.selected,
+        resets: countResets,
+      }),
     }))
     .filter(({ rows }) => rows.length > 0);
   const max = Math.max(
@@ -92,7 +102,24 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={countResets}
+            onClick={toggleResets}
+            title="Count the early limit resets labs granted in the last 30 days as extra allowance"
+            className="flex h-8 items-center gap-2 rounded-md px-2 text-sm text-fg-2 hover:bg-hover hover:text-fg"
+          >
+            <span
+              aria-hidden
+              className={`relative h-4 w-7 rounded-full transition-colors ${countResets ? "bg-accent" : "bg-line-2"}`}
+            >
+              <span
+                className={`absolute top-0.5 left-0.5 size-3 rounded-full bg-bg transition-transform ${countResets ? "translate-x-3" : ""}`}
+              />
+            </span>
+            Count limit resets
+          </button>
           <ThemeToggle />
         </div>
       </header>
@@ -171,6 +198,19 @@ export default function App() {
                 {view.description} Models are sorted cheapest first within each plan, and every plan
                 shares one scale.
               </p>
+              {countResets && (
+                <p data-testid="reset-note" className="max-w-[62ch] text-sm text-fg-2">
+                  Counting the early limit resets from the 30 days before the snapshot:{" "}
+                  {data.resets
+                    .map(
+                      (entry) =>
+                        `${entry.seller} reset ${entry.count} times, so its plans go ${formatMultiple(entry.boost)} as far`,
+                    )
+                    .join("; ")}
+                  . No lab announces a reset in advance, so this bets the next 30 days look like the
+                  last.
+                </p>
+              )}
             </div>
             {sections.length === 0 ? (
               <p className="py-16 text-center text-sm text-fg-3">
@@ -202,8 +242,9 @@ export default function App() {
               <a href="https://mypriors.com/subsidies" className="text-fg-2 hover:text-fg">
                 Priors
               </a>{" "}
-              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry and plan
-              allowances from Real API Pricing.
+              (snapshot {data.snapshotDate}): average turn sizes from T3 Code telemetry, plan
+              allowances from Real API Pricing, and limit resets from claude-resets.com and
+              OpenTheRank's Codex reset tracker.
             </p>
             <p>
               A plan's cost per turn assumes you use the whole allowance, so the real figure is

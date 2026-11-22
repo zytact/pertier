@@ -7,6 +7,7 @@ import {
   type PlanPrices,
   type Snapshot,
 } from "./snapshot.ts";
+import { limitResets } from "./limit-resets.ts";
 
 const SUBSCRIPTION_PRICE = "subscription-token-price";
 const COST_PER_TURN = "t3-cost-per-turn";
@@ -129,5 +130,6 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
     prices: listings
       .map(({ price }) => price)
       .toSorted((a, b) => a.plan.localeCompare(b.plan) || a.modelId.localeCompare(b.modelId)),
+    resets: limitResets(snapshot),
   };
 };
