@@ -29,6 +29,9 @@ const SELLERS: [RegExp, string][] = [
 export const sellerOf = (plan: string) =>
   SELLERS.find(([pattern]) => pattern.test(plan))?.[1] ?? plan.split(" ")[0];
 
+const variantKey = ({ modelId, effort }: { modelId: string; effort: string }) =>
+  `${modelId}@${effort}`;
+
 type Listing = { plan: Plan; price: Price };
 
 const listing = (feeUsd: number, price: Price): Listing => ({
@@ -86,7 +89,7 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
 
   const costPerTask = new Map(
     observations(FRONTIERCODE_TASK).flatMap(({ variant, costUsd }) =>
-      costUsd === undefined ? [] : [[`${variant.modelId}@${variant.effort}`, costUsd]],
+      costUsd === undefined ? [] : [[variantKey(variant), costUsd]],
     ),
   );
 
@@ -97,8 +100,7 @@ export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
     efforts.push({
       effort: EffortLevel.assert(observation.variant.effort),
       apiUsdPerTurn: observation.value,
-      apiUsdPerTask:
-        costPerTask.get(`${observation.variant.modelId}@${observation.variant.effort}`) ?? null,
+      apiUsdPerTask: costPerTask.get(variantKey(observation.variant)) ?? null,
       tokensPerTurn: perTurn.fresh + perTurn.cached + perTurn.written + perTurn.output,
       users,
     });
