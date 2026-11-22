@@ -227,7 +227,9 @@ export default function App() {
                   ? "Pick a plan in the sidebar."
                   : models.selected.size === 0
                     ? "Pick a model in the sidebar."
-                    : "None of the models you picked is on these plans with the reasoning efforts you picked."}
+                    : view.unit === "task"
+                      ? "Artificial Analysis hasn't run FrontierCode 2.0 on any model and effort you picked on these plans."
+                      : "None of the models you picked is on these plans with the reasoning efforts you picked."}
               </p>
             ) : (
               <div className="flex flex-col gap-12">
