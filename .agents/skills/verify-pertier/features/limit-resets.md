@@ -1,6 +1,6 @@
 # Limit resets
 
-A "Count limit resets" checkbox under "Limits" in the sidebar, off by default. When on, each plan whose seller granted early limit resets in the 30 days before the snapshot gets that much more allowance, so its cost per turn or task drops and its turns or tasks per month rise by the seller's boost. `scripts/limit-resets.ts` computes the boost with Priors' method from the snapshot's `planResets`. Only Anthropic and OpenAI have reset data today. Other plans don't change.
+A "Count limit resets" checkbox under "Limits" in the sidebar, off by default. When on, each plan whose seller granted early limit resets in the 30 days before the snapshot gets that much more allowance, so its cost per turn or task drops and its turns or tasks per month rise by the seller's boost. `scripts/limit-resets.ts` computes the boost with Priors' method from the snapshot's `planResets`. Only Anthropic, Google and OpenAI have reset data today. Other plans don't change.
 
 ## Sub-features
 
@@ -25,11 +25,11 @@ node $D eval 'location.search'
 node $D text '[data-testid="reset-note"]'
 node $D text '[data-testid="model-row"] :: Opus 5.5'
 node $D shot .verify/evidence/<run>/limit-resets.png
-node $D open '/?plan=Google+AI+Ultra+20x&model=gemini-4-neon&resets=on'
+node $D open '/?plan=SuperGrok+Heavy%2C+legacy&model=grok-4.6&resets=on'
 node $D text '[data-testid="model-row"]'
 ```
 
-Proof: the URL holds `resets=on`, the note names Anthropic and OpenAI with the boosts in `src/data/generated.ts` under `resets`, and Opus 5.5's values match `expected.mjs "Claude Ultra" --resets`. Google AI Ultra 20x shows the same values as `expected.mjs "Google AI Ultra 20x"` without `--resets`. In the 2026-11-22 snapshot, Anthropic's boost is 1.35x and OpenAI's is 1.90x.
+Proof: the URL holds `resets=on`, the note names Anthropic, Google and OpenAI with the boosts in `src/data/generated.ts` under `resets`, and Opus 5.5's values match `expected.mjs "Claude Ultra" --resets`. SuperGrok Heavy, legacy shows the same values as `expected.mjs "SuperGrok Heavy, legacy"` without `--resets`, because xAI has no reset data. In the 2026-11-27 snapshot, Anthropic's boost is 1.35x, Google's is 1.12x and OpenAI's is 1.58x.
 
 ## Gotchas
 
