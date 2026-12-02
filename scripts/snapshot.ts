@@ -1,14 +1,25 @@
 import { type } from "arktype";
 import { CONFIDENCES, EFFORTS } from "../src/data/types.ts";
 
+export const ResetKind = type("'reset' | 'banked' | 'both'");
+
 const ResetEvent = type({
   at: "string.date.iso.parse",
-  kind: "'reset' | 'banked' | 'both'",
+  kind: ResetKind,
   "scope?": "string",
   "refills?": "'fable'",
 });
 
 export type ResetEvent = typeof ResetEvent.infer;
+
+const PlanResets = type({
+  labId: "string",
+  source: "string",
+  url: "string.url",
+  events: ResetEvent.array(),
+});
+
+export type PlanResets = typeof PlanResets.infer;
 
 export const Snapshot = type({
   snapshot: {
@@ -24,12 +35,7 @@ export const Snapshot = type({
       "costUsd?": "number",
       "details?": "object",
     }).array(),
-    "planResets?": type({
-      labId: "string",
-      source: "string",
-      url: "string.url",
-      events: ResetEvent.array(),
-    }).array(),
+    "planResets?": PlanResets.array(),
   },
 });
 
