@@ -1,9 +1,11 @@
 import { type } from "arktype";
 import { CONFIDENCES, EFFORTS } from "../src/data/types.ts";
 
+export const ResetKind = type("'reset' | 'banked' | 'both'");
+
 const ResetEvent = type({
   at: "string.date.iso.parse",
-  kind: "'reset' | 'banked' | 'both'",
+  kind: ResetKind,
   "scope?": "string",
   "refills?": "'fable'",
 });

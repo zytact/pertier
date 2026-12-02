@@ -1,8 +1,9 @@
 import { writeFileSync } from "node:fs";
 import {
   ANTIGRAVITY_RESETS_URL,
+  needsGoogleResetsOverride,
   parseAntigravityResets,
-  withGoogleResets,
+  replaceGoogleResets,
 } from "./antigravity-resets.ts";
 import { buildPerTier } from "./build-per-tier.ts";
 import { Snapshot } from "./snapshot.ts";
@@ -11,18 +12,16 @@ const SNAPSHOT_URL = "https://mypriors.com/api/snapshot";
 const OUTPUT = new URL("../src/data/generated.ts", import.meta.url);
 const HEADERS = { "User-Agent": "pertier-refresh" };
 
-const [snapshotResponse, trackerResponse] = await Promise.all([
-  fetch(SNAPSHOT_URL, { headers: HEADERS }),
-  fetch(ANTIGRAVITY_RESETS_URL, { headers: HEADERS }),
-]);
+const snapshotResponse = await fetch(SNAPSHOT_URL, { headers: HEADERS });
 if (!snapshotResponse.ok) throw new Error(`${SNAPSHOT_URL} answered ${snapshotResponse.status}`);
-if (!trackerResponse.ok)
-  throw new Error(`${ANTIGRAVITY_RESETS_URL} answered ${trackerResponse.status}`);
 
-const snapshot = withGoogleResets(
-  Snapshot.assert(await snapshotResponse.json()),
-  parseAntigravityResets(await trackerResponse.text()),
-);
+let snapshot = Snapshot.assert(await snapshotResponse.json());
+if (needsGoogleResetsOverride(snapshot)) {
+  const trackerResponse = await fetch(ANTIGRAVITY_RESETS_URL, { headers: HEADERS });
+  if (!trackerResponse.ok)
+    throw new Error(`${ANTIGRAVITY_RESETS_URL} answered ${trackerResponse.status}`);
+  snapshot = replaceGoogleResets(snapshot, parseAntigravityResets(await trackerResponse.text()));
+}
 const perTier = buildPerTier(snapshot);
 writeFileSync(
   OUTPUT,

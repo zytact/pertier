@@ -1,8 +1,9 @@
 import { expect, test } from "vite-plus/test";
 import {
   ANTIGRAVITY_RESETS_URL,
+  needsGoogleResetsOverride,
   parseAntigravityResets,
-  withGoogleResets,
+  replaceGoogleResets,
 } from "./antigravity-resets.ts";
 import type { PlanResets, Snapshot } from "./snapshot.ts";
 
@@ -53,7 +54,7 @@ test("rejects pages missing data-seed or containing no reset events", () => {
   ).toThrow("no reset events");
 });
 
-test("replaces a sparser Google entry in place and preserves Priors when Priors has enough", () => {
+test("overrides Google resets only when Priors has a single-event Google entry", () => {
   const anthropic: PlanResets = {
     labId: "anthropic",
     source: "claude-resets.com",
@@ -76,13 +77,19 @@ test("replaces a sparser Google entry in place and preserves Priors when Priors 
     ],
   };
 
-  const replaced = withGoogleResets(baseSnapshot([anthropic, sparseGoogle]), trackerGoogle);
-  expect(replaced.snapshot.planResets).toEqual([anthropic, trackerGoogle]);
+  const withSparse = baseSnapshot([anthropic, sparseGoogle]);
+  expect(needsGoogleResetsOverride(withSparse)).toBe(true);
+  expect(replaceGoogleResets(withSparse, trackerGoogle).snapshot.planResets).toEqual([
+    anthropic,
+    trackerGoogle,
+  ]);
 
-  const appended = withGoogleResets(baseSnapshot([anthropic]), trackerGoogle);
-  expect(appended.snapshot.planResets).toEqual([anthropic, trackerGoogle]);
+  const withoutGoogle = baseSnapshot([anthropic]);
+  expect(needsGoogleResetsOverride(withoutGoogle)).toBe(false);
+  expect(replaceGoogleResets(withoutGoogle, trackerGoogle)).toBe(withoutGoogle);
 
   const fullPriors: PlanResets = { ...sparseGoogle, events: trackerGoogle.events };
-  const kept = withGoogleResets(baseSnapshot([anthropic, fullPriors]), trackerGoogle);
-  expect(kept.snapshot.planResets).toEqual([anthropic, fullPriors]);
+  const withFull = baseSnapshot([anthropic, fullPriors]);
+  expect(needsGoogleResetsOverride(withFull)).toBe(false);
+  expect(replaceGoogleResets(withFull, trackerGoogle)).toBe(withFull);
 });
