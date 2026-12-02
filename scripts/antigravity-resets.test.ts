@@ -5,7 +5,7 @@ import {
   parseAntigravityResets,
   replaceGoogleResets,
 } from "./antigravity-resets.ts";
-import type { PlanResets, Snapshot } from "./snapshot.ts";
+import type { PlanResets } from "./snapshot.ts";
 
 const seedHtml = (payload: unknown) => {
   const encoded = JSON.stringify(payload)
@@ -16,17 +16,6 @@ const seedHtml = (payload: unknown) => {
   return `<div class="tool-root" data-seed="${encoded}"></div>`;
 };
 
-const baseSnapshot = (planResets?: PlanResets[]): Snapshot => ({
-  snapshot: {
-    date: "2026-12-02",
-    labs: [],
-    models: [],
-    variants: [],
-    observations: [],
-    ...(planResets === undefined ? {} : { planResets }),
-  },
-});
-
 test("parses reset events from data-seed and drops non-reset signals", () => {
   const html = seedHtml({
     events: [
@@ -34,7 +23,7 @@ test("parses reset events from data-seed and drops non-reset signals", () => {
       { at: "2026-11-20T18:38:40Z", kind: "signal", scope: "gemini" },
       { at: "2026-11-17T23:38:48Z", kind: "reset", scope: "all" },
     ],
-  });
+  }).replace("&quot;", "&QUOT;");
 
   expect(parseAntigravityResets(html)).toEqual({
     labId: "google",
@@ -54,14 +43,14 @@ test("rejects pages missing data-seed or containing no reset events", () => {
   ).toThrow("no reset events");
 });
 
-test("overrides Google resets only when Priors has a single-event Google entry", () => {
+test("overrides Google resets only when Priors has the single manual X entry", () => {
   const anthropic: PlanResets = {
     labId: "anthropic",
     source: "claude-resets.com",
     url: "https://claude-resets.com/data/resets.json",
     events: [],
   };
-  const sparseGoogle: PlanResets = {
+  const manualGoogle: PlanResets = {
     labId: "google",
     source: "Antigravity's announcements on X",
     url: "https://x.com/_mohansolo/status/2125851902009311306",
@@ -77,19 +66,21 @@ test("overrides Google resets only when Priors has a single-event Google entry",
     ],
   };
 
-  const withSparse = baseSnapshot([anthropic, sparseGoogle]);
-  expect(needsGoogleResetsOverride(withSparse)).toBe(true);
-  expect(replaceGoogleResets(withSparse, trackerGoogle).snapshot.planResets).toEqual([
+  expect(needsGoogleResetsOverride([anthropic, manualGoogle])).toBe(true);
+  expect(replaceGoogleResets([anthropic, manualGoogle], trackerGoogle)).toEqual([
     anthropic,
     trackerGoogle,
   ]);
 
-  const withoutGoogle = baseSnapshot([anthropic]);
-  expect(needsGoogleResetsOverride(withoutGoogle)).toBe(false);
-  expect(replaceGoogleResets(withoutGoogle, trackerGoogle)).toBe(withoutGoogle);
-
-  const fullPriors: PlanResets = { ...sparseGoogle, events: trackerGoogle.events };
-  const withFull = baseSnapshot([anthropic, fullPriors]);
-  expect(needsGoogleResetsOverride(withFull)).toBe(false);
-  expect(replaceGoogleResets(withFull, trackerGoogle)).toBe(withFull);
+  expect(needsGoogleResetsOverride([anthropic])).toBe(false);
+  expect(needsGoogleResetsOverride([anthropic, { ...manualGoogle, events: [] }])).toBe(false);
+  expect(
+    needsGoogleResetsOverride([
+      anthropic,
+      { ...manualGoogle, url: "https://opentherank.com/antigravity-reset" },
+    ]),
+  ).toBe(false);
+  expect(
+    needsGoogleResetsOverride([anthropic, { ...manualGoogle, events: trackerGoogle.events }]),
+  ).toBe(false);
 });

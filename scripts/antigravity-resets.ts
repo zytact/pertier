@@ -1,5 +1,5 @@
 import { type } from "arktype";
-import { ResetKind, type PlanResets, type Snapshot } from "./snapshot.ts";
+import { ResetKind, type PlanResets } from "./snapshot.ts";
 
 export const ANTIGRAVITY_RESETS_URL = "https://antigravityreset.net/";
 const ANTIGRAVITY_RESETS_SOURCE = "antigravityreset.net";
@@ -26,7 +26,7 @@ const HTML_ENTITIES: Record<string, string> = {
 };
 
 const decodeHtmlEntities = (value: string) =>
-  value.replace(/&[a-z0-9#]+;/gi, (entity) => HTML_ENTITIES[entity] ?? entity);
+  value.replace(/&[a-z0-9#]+;/gi, (entity) => HTML_ENTITIES[entity.toLowerCase()] ?? entity);
 
 export const parseAntigravityResets = (html: string): PlanResets => {
   const match = html.match(/data-seed="([^"]+)"/);
@@ -44,20 +44,16 @@ export const parseAntigravityResets = (html: string): PlanResets => {
   };
 };
 
-export const needsGoogleResetsOverride = (snapshot: Snapshot): boolean => {
-  const existing = snapshot.snapshot.planResets?.find((entry) => entry.labId === "google");
-  return existing !== undefined && existing.events.length <= 1;
+export const needsGoogleResetsOverride = (planResets?: PlanResets[]): boolean => {
+  const existing = planResets?.find((entry) => entry.labId === "google");
+  return (
+    existing !== undefined &&
+    existing.events.length === 1 &&
+    /^https?:\/\/(?:x|twitter)\.com\//.test(existing.url)
+  );
 };
 
-export const replaceGoogleResets = (snapshot: Snapshot, googleResets: PlanResets): Snapshot => {
-  if (!needsGoogleResetsOverride(snapshot)) return snapshot;
-  return {
-    ...snapshot,
-    snapshot: {
-      ...snapshot.snapshot,
-      planResets: snapshot.snapshot.planResets?.map((entry) =>
-        entry.labId === "google" ? googleResets : entry,
-      ),
-    },
-  };
-};
+export const replaceGoogleResets = (
+  planResets: PlanResets[],
+  googleResets: PlanResets,
+): PlanResets[] => planResets.map((entry) => (entry.labId === "google" ? googleResets : entry));
