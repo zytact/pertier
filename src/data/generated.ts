@@ -1,7 +1,7 @@
 import type { PerTier } from "./types.ts";
 
 export const perTier: PerTier = {
-  "snapshotDate": "2026-12-05",
+  "snapshotDate": "2026-12-06",
   "plans": [
     {
       "name": "阿里云百炼 Token Plan Lite (¥39)",
