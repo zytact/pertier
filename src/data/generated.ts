@@ -1,7 +1,7 @@
 import type { PerTier } from "./types.ts";
 
 export const perTier: PerTier = {
-  "snapshotDate": "2026-12-06",
+  "snapshotDate": "2026-12-07",
   "plans": [
     {
       "name": "阿里云百炼 Token Plan Lite (¥39)",
@@ -3094,10 +3094,10 @@ export const perTier: PerTier = {
     },
     {
       "seller": "Google",
-      "source": "antigravityreset.net",
-      "sourceUrl": "https://antigravityreset.net/",
+      "source": "claude-resets.com (from gemini-resets.com)",
+      "sourceUrl": "https://claude-resets.com/data/resets.json",
       "count": 7,
-      "boost": 1.8221990740740743,
+      "boost": 1.6692692901234567,
       "boostByModel": {}
     },
     {
