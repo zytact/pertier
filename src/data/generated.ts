@@ -1,7 +1,7 @@
 import type { PerTier } from "./types.ts";
 
 export const perTier: PerTier = {
-  "snapshotDate": "2026-12-07",
+  "snapshotDate": "2026-12-08",
   "plans": [
     {
       "name": "阿里云百炼 Token Plan Lite (¥39)",
@@ -666,7 +666,7 @@ export const perTier: PerTier = {
         {
           "effort": "high",
           "apiUsdPerTurn": 0.8842972,
-          "apiUsdPerTask": null,
+          "apiUsdPerTask": 2.1605242491,
           "tokensPerTurn": 2719553,
           "users": 9
         },
@@ -1297,6 +1297,56 @@ export const perTier: PerTier = {
       ]
     },
     {
+      "id": "muse-spark-1.3",
+      "name": "Muse Spark 1.3",
+      "lab": "Meta",
+      "color": "#1F9E8A",
+      "efforts": [
+        {
+          "effort": "minimal",
+          "apiUsdPerTurn": 0.07451745,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 121751,
+          "users": 9
+        },
+        {
+          "effort": "low",
+          "apiUsdPerTurn": 0.07613104999999999,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 253343,
+          "users": 22
+        },
+        {
+          "effort": "medium",
+          "apiUsdPerTurn": 0.43758654999999996,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 2192201,
+          "users": 27
+        },
+        {
+          "effort": "high",
+          "apiUsdPerTurn": 1.2964676499999999,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 7518409,
+          "users": 47
+        },
+        {
+          "effort": "xhigh",
+          "apiUsdPerTurn": 0.6581752,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 3436108,
+          "users": 19
+        },
+        {
+          "effort": "max",
+          "apiUsdPerTurn": 1.6140837,
+          "apiUsdPerTask": 2.9163793231743935,
+          "tokensPerTurn": 9309222,
+          "users": 22
+        }
+      ]
+    },
+    {
       "id": "aa-muse-wonder",
       "name": "Muse Wonder",
       "lab": "Meta",
@@ -1902,9 +1952,9 @@ export const perTier: PerTier = {
     {
       "plan": "Claude Pro",
       "modelId": "claude-sonnet-5.5",
-      "confidence": "low",
+      "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.0032743942
+      "usdPerMtok": 0.0052273915
     },
     {
       "plan": "Claude Team Premium",
@@ -2013,6 +2063,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "Command Code GOAT",
+      "modelId": "glm-5.4",
+      "confidence": "medium",
+      "kind": "perMtok",
+      "usdPerMtok": 0.20618557
+    },
+    {
+      "plan": "Command Code GOAT",
       "modelId": "gpt-5.6-luna",
       "confidence": "medium",
       "kind": "perMtok",
@@ -2059,6 +2116,13 @@ export const perTier: PerTier = {
       "confidence": "medium",
       "kind": "perMtok",
       "usdPerMtok": 0.22026432
+    },
+    {
+      "plan": "Command Code GOAT",
+      "modelId": "muse-spark-1.3",
+      "confidence": "medium",
+      "kind": "perMtok",
+      "usdPerMtok": 0.099009901
     },
     {
       "plan": "Command Code Max 10×",
@@ -2219,7 +2283,7 @@ export const perTier: PerTier = {
       "modelId": "gemini-4-neon",
       "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.12903226
+      "usdPerMtok": 0.099009901
     },
     {
       "plan": "Droid Max",
@@ -2611,14 +2675,14 @@ export const perTier: PerTier = {
       "modelId": "gemini-3.8-flash",
       "confidence": "high",
       "kind": "perMtok",
-      "usdPerMtok": 0.0063784301
+      "usdPerMtok": 0.005284166
     },
     {
       "plan": "Google AI Pro",
       "modelId": "gemini-4-hydrogen",
       "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.0063784301
+      "usdPerMtok": 0.005284166
     },
     {
       "plan": "Google AI Pro",
@@ -2632,7 +2696,7 @@ export const perTier: PerTier = {
       "modelId": "gemini-3.8-flash",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.0031906509
+      "usdPerMtok": 0.0026432725
     },
     {
       "plan": "Google AI Ultra 20x",
@@ -2646,7 +2710,7 @@ export const perTier: PerTier = {
       "modelId": "gemini-3.8-flash",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.0063809828
+      "usdPerMtok": 0.0052862807
     },
     {
       "plan": "Google AI Ultra 5x",
@@ -2968,84 +3032,84 @@ export const perTier: PerTier = {
       "modelId": "grok-4.5",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.062015504
+      "usdPerMtok": 0.015181585677749361
     },
     {
       "plan": "X Plus",
       "modelId": "grok-4.6",
-      "confidence": "medium",
+      "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.062015504
+      "usdPerMtok": 0.023120204603580566
     },
     {
       "plan": "X Plus",
       "modelId": "grok-4.7",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.05594405546666667
+      "usdPerMtok": 0.023120204603580566
     },
     {
       "plan": "X Premium",
       "modelId": "grok-4.5",
-      "confidence": "low",
+      "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.058139535
+      "usdPerMtok": 0.014232736572890025
     },
     {
       "plan": "X Premium",
       "modelId": "grok-4.6",
       "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.058139535
+      "usdPerMtok": 0.02167519181585678
     },
     {
       "plan": "X Premium",
       "modelId": "grok-4.7",
-      "confidence": "low",
+      "confidence": "medium",
       "kind": "perMtok",
-      "usdPerMtok": 0.052447552
+      "usdPerMtok": 0.02167519181585678
     },
     {
       "plan": "X Super",
       "modelId": "grok-4.5",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.05167958666666667
+      "usdPerMtok": 0.021358664363845713
     },
     {
       "plan": "X Super",
       "modelId": "grok-4.6",
-      "confidence": "medium",
+      "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.05167958666666667
+      "usdPerMtok": 0.03252734599884859
     },
     {
       "plan": "X Super",
       "modelId": "grok-4.7",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.046620046222222225
+      "usdPerMtok": 0.03252734599884859
     },
     {
       "plan": "X Ultra",
       "modelId": "grok-4.5",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.031007752000000003
+      "usdPerMtok": 0.021445086705202312
     },
     {
       "plan": "X Ultra",
       "modelId": "grok-4.6",
-      "confidence": "medium",
+      "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.031007752000000003
+      "usdPerMtok": 0.03265895953757226
     },
     {
       "plan": "X Ultra",
       "modelId": "grok-4.7",
       "confidence": "low",
       "kind": "perMtok",
-      "usdPerMtok": 0.027972027733333335
+      "usdPerMtok": 0.03265895953757226
     },
     {
       "plan": "阿里云百炼 Token Plan Essential (¥79)",
