@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Checklist } from "./Checklist.tsx";
 import { visibleColor } from "./color.ts";
+import { Comparisons } from "./Comparisons.tsx";
 import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type EffortLevel, type LimitResets } from "./data/types.ts";
@@ -71,6 +72,8 @@ export default function App() {
       group: model.lab,
       color: visibleColor(model.color),
     }));
+
+  const shownModelCount = modelItems.filter((item) => models.selected.has(item.key)).length;
 
   const sections = data.plans
     .filter((plan) => plans.selected.has(plan.name))
@@ -143,8 +146,7 @@ export default function App() {
               <span className="text-fg-3">Plans </span>
               {plans.selected.size} of {allPlans.length}
               <span className="text-fg-3"> · Models </span>
-              {modelItems.filter((item) => models.selected.has(item.key)).length} of{" "}
-              {modelItems.length}
+              {shownModelCount} of {modelItems.length}
             </span>
             <span aria-hidden className="text-fg-3">
               {pickerOpen ? "▴" : "▾"}
@@ -190,6 +192,18 @@ export default function App() {
                 </p>
               </section>
             )}
+            <Comparisons
+              current={{ plans: plans.current, models: models.current }}
+              canSave={shownModelCount > 0}
+              isActive={(comparison) =>
+                plans.matches(comparison.plans) && models.matches(comparison.models)
+              }
+              onApply={(comparison) => {
+                plans.apply(comparison.plans);
+                models.apply(comparison.models);
+                setPickerOpen(false);
+              }}
+            />
             <Checklist
               title="Plans"
               noun="plan"
