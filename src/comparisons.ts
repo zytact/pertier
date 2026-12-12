@@ -36,13 +36,17 @@ export const renameComparison = (
   comparisons: readonly Comparison[],
   from: string,
   to: string,
-): Comparison[] | undefined =>
-  to.trim() === "" ||
-  comparisons.some((comparison) => comparison.name !== from && sameName(comparison.name, to))
+): Comparison[] | undefined => {
+  const name = to.trim();
+  const refused =
+    name === "" ||
+    comparisons.some((comparison) => comparison.name !== from && sameName(comparison.name, name));
+  return refused
     ? undefined
     : comparisons.map((comparison) =>
-        comparison.name === from ? { ...comparison, name: to } : comparison,
+        comparison.name === from ? { ...comparison, name } : comparison,
       );
+};
 
 export const parseComparisons = (raw: string | null): Comparison[] => {
   if (raw === null) return [];

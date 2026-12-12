@@ -52,6 +52,10 @@ describe("renameComparison", () => {
 
   test("refuses a blank name or one another comparison has", () => {
     expect(renameComparison([usual, cheap], "Usual", "  ")).toBeUndefined();
-    expect(renameComparison([usual, cheap], "Usual", "cheap")).toBeUndefined();
+    expect(renameComparison([usual, cheap], "Usual", " cheap ")).toBeUndefined();
+  });
+
+  test("stores the trimmed name", () => {
+    expect(renameComparison([usual], "Usual", " Daily ")).toEqual([{ ...usual, name: "Daily" }]);
   });
 });
