@@ -14,7 +14,7 @@ type Props = {
   onApply: (comparison: Comparison) => void;
 };
 
-type Draft = { kind: "save" } | { kind: "rename"; name: string };
+type Draft = { kind: "idle"; focus?: string } | { kind: "save" } | { kind: "rename"; name: string };
 
 type NameFormProps = {
   label: string;
@@ -63,10 +63,9 @@ function NameForm({ label, initial, submitLabel, accepts, onSubmit, onCancel }: 
 
 export function Comparisons({ current, canSave, isActive, onApply }: Props) {
   const [comparisons, setComparisons] = useState(loadComparisons);
-  const [draft, setDraft] = useState<Draft>();
-  const [renamed, setRenamed] = useState<string>();
+  const [draft, setDraft] = useState<Draft>({ kind: "idle" });
   const saveButton = useRef<HTMLButtonElement>(null);
-  const saving = draft?.kind === "save";
+  const saving = draft.kind === "save";
 
   const update = (next: Comparison[]) => {
     setComparisons(next);
@@ -74,14 +73,11 @@ export function Comparisons({ current, canSave, isActive, onApply }: Props) {
   };
 
   const closeSave = () => {
-    setDraft(undefined);
+    setDraft({ kind: "idle" });
     saveButton.current?.focus();
   };
 
-  const closeRename = (name: string) => {
-    setDraft(undefined);
-    setRenamed(name);
-  };
+  const closeRename = (name: string) => setDraft({ kind: "idle", focus: name });
 
   return (
     <section className="flex flex-col gap-3">
@@ -93,7 +89,6 @@ export function Comparisons({ current, canSave, isActive, onApply }: Props) {
           aria-label={saving ? "Cancel saving" : "Save this comparison"}
           onClick={() => {
             if (saving) return closeSave();
-            setRenamed(undefined);
             setDraft({ kind: "save" });
           }}
           disabled={!saving && !canSave}
@@ -125,7 +120,7 @@ export function Comparisons({ current, canSave, isActive, onApply }: Props) {
         <div className="flex flex-col gap-0.5">
           {comparisons.map((comparison) => {
             const active = isActive(comparison);
-            if (draft?.kind === "rename" && draft.name === comparison.name) {
+            if (draft.kind === "rename" && draft.name === comparison.name) {
               return (
                 <div key={comparison.name} className="flex py-1">
                   <NameForm
@@ -163,7 +158,7 @@ export function Comparisons({ current, canSave, isActive, onApply }: Props) {
                 </button>
                 <button
                   type="button"
-                  autoFocus={comparison.name === renamed}
+                  autoFocus={draft.kind === "idle" && draft.focus === comparison.name}
                   aria-label={`Rename ${comparison.name}`}
                   onClick={() => setDraft({ kind: "rename", name: comparison.name })}
                   className="flex size-6 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-hover hover:text-fg"

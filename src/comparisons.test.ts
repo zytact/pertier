@@ -15,9 +15,9 @@ describe("parseComparisons", () => {
     expect(parseComparisons(raw)).toEqual([usual]);
   });
 
-  test("keeps the last entry when names repeat ignoring case", () => {
-    const later = { ...cheap, name: "usual" };
-    expect(parseComparisons(JSON.stringify([usual, later]))).toEqual([later]);
+  test("keeps the last entry when trimmed names repeat ignoring case", () => {
+    const later = { ...cheap, name: " usual " };
+    expect(parseComparisons(JSON.stringify([usual, later]))).toEqual([{ ...cheap, name: "usual" }]);
   });
 
   test("returns nothing for missing, invalid or non-array JSON", () => {
@@ -50,7 +50,8 @@ describe("renameComparison", () => {
     expect(renameComparison([usual], "Usual", "USUAL")).toEqual([{ ...usual, name: "USUAL" }]);
   });
 
-  test("refuses a name another comparison has", () => {
+  test("refuses a blank name or one another comparison has", () => {
+    expect(renameComparison([usual, cheap], "Usual", "  ")).toBeUndefined();
     expect(renameComparison([usual, cheap], "Usual", "cheap")).toBeUndefined();
   });
 });

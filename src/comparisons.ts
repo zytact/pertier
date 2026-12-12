@@ -37,6 +37,7 @@ export const renameComparison = (
   from: string,
   to: string,
 ): Comparison[] | undefined =>
+  to.trim() === "" ||
   comparisons.some((comparison) => comparison.name !== from && sameName(comparison.name, to))
     ? undefined
     : comparisons.map((comparison) =>
@@ -47,7 +48,12 @@ export const parseComparisons = (raw: string | null): Comparison[] => {
   if (raw === null) return [];
   try {
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isComparison).reduce(upsertComparison, []) : [];
+    return Array.isArray(parsed)
+      ? parsed
+          .filter(isComparison)
+          .map((comparison) => ({ ...comparison, name: comparison.name.trim() }))
+          .reduce(upsertComparison, [])
+      : [];
   } catch {
     return [];
   }
