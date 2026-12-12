@@ -23,33 +23,37 @@ A "Comparisons" section above "Plans" in the sidebar saves the current plan and 
 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
+ROWS='[...document.querySelectorAll("[data-testid=comparison]")].map((b) => b.innerText + ":" + b.getAttribute("aria-pressed"))'
 node $D open /
+while [ "$(node $D count '[data-testid="comparison"]')" != 0 ]; do node $D click 'button[aria-label^="Delete "]'; done
 node $D click 'button[aria-label="Select no plans"]'
 node $D click '[data-testid="plan"] :: Claude Pro'
 node $D click '[data-testid="plan"] :: Google AI Pro'
 node $D click '[data-testid="plan"] :: ChatGPT Plus'
 node $D click 'button[aria-label="Select no models"]'
 node $D click '[data-testid="model"] :: Opus 5.5'
+node $D click '[data-testid="model"] :: Gemini 4 Neon'
 node $D click '[data-testid="model"] :: GPT-6.2 Sol'
 node $D click 'button[aria-label="Save this comparison"]'
 node $D type 'input[aria-label="Comparison name"]' Usual
 node $D press Enter
-node $D eval 'document.querySelector("[data-testid=comparison]").getAttribute("aria-pressed")'
+node $D eval "$ROWS"
 node $D click 'button[aria-label="Select all plans"]'
 node $D open /
+node $D eval "$ROWS"
 node $D click '[data-testid="comparison"] :: Usual'
-node $D eval '[location.search, [...document.querySelectorAll("[data-testid=plan-section] h2")].map((h) => h.textContent)]'
+node $D eval '[location.search, [...document.querySelectorAll("[data-testid=plan-section]")].map((s) => s.getAttribute("aria-label") + " => " + [...s.querySelectorAll("[data-testid=model-row] h3")].map((h) => h.textContent).join(","))]'
 node $D shot .verify/evidence/<run>/applied.png
 node $D click 'button[aria-label="Rename Usual"]'
 node $D type 'input[aria-label="New name for Usual"]' Daily
 node $D press Enter
-node $D eval '[[...document.querySelectorAll("[data-testid=comparison]")].map((b) => b.innerText), document.activeElement.getAttribute("aria-label")]'
+node $D eval "[$ROWS, document.activeElement.getAttribute('aria-label')]"
 node $D click 'button[aria-label="Delete Daily"]'
 node $D count '[data-testid="comparison"]'
 ```
 
-Proof: right after saving, the "Usual" row is pressed. After the reload with every plan selected it is not pressed. Clicking it brings back exactly the three plan sections, each showing only the picked models, the URL carries the three `plan=` and two `model=` values, and the row is pressed again. After the rename the row reads "Daily", still pressed, with focus on "Rename Daily". After "×" no comparison row is left.
+Proof: right after saving, the rows read `["Usual:true"]`. After the reload with every plan selected they read `["Usual:false"]`. Clicking "Usual" brings back exactly the three plan sections, each showing only the picked models, and the URL carries the three `plan=` and three `model=` values. After the rename the rows read `["Daily:true"]` with focus on "Rename Daily". After "×" the count is 0.
 
 ## Gotchas
 
-- Comparisons live in the headless browser's own profile, so they survive `open` but not `cleanup.sh`.
+- Comparisons live in the browser profile, which `cleanup.sh` keeps, and every worktree on the same app port shares them. Leftovers from an earlier run would block the rename to "Daily", so the recipe deletes them first.
