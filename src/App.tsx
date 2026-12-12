@@ -271,6 +271,17 @@ export default function App() {
               A plan's cost per turn or task assumes you use the whole allowance, so the real figure
               is never lower.
             </p>
+            <p className="mt-1">
+              Made with ❤️ by{" "}
+              <a
+                href="https://zytact.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-fg-2 hover:text-fg"
+              >
+                Arnab
+              </a>
+            </p>
           </footer>
         </main>
       </div>
