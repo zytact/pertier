@@ -30,12 +30,12 @@ Read-only. Every line must say `ok`: the dev server pid is alive, the port serve
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
 node $D open                           # navigate to /, wait for load, print the URL
-node $D open "/?plan=Claude%20Ultra"   # a path must carry more than a bare / on Git Bash
+node $D open "/?plan=Claude%20Ultra"   # Git Bash rewrites a path argument unless it holds a query
 node $D wait '[data-testid="x"]'       # wait for a visible match
 node $D click 'aside button :: Claude Ultra'  # " :: text" keeps matches with a line equal to it
 node $D click 'button[aria-pressed]'   # real click at the element center
 node $D type 'input[type=search]' opus # click, then replace the field's text
-node $D press Escape                   # Enter, Escape, Tab, ArrowUp, ArrowDown, /
+node $D press Escape                   # Enter, Escape, Tab, ArrowUp, ArrowDown, Slash
 node $D text main                      # print innerText
 node $D count '[data-testid="row"]'    # print the number of visible matches
 node $D eval 'location.search'         # print a JSON value

@@ -107,7 +107,7 @@ const keys = {
   Backspace: { key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 },
   ArrowDown: { key: "ArrowDown", code: "ArrowDown", windowsVirtualKeyCode: 40 },
   ArrowUp: { key: "ArrowUp", code: "ArrowUp", windowsVirtualKeyCode: 38 },
-  "/": { key: "/", code: "Slash", windowsVirtualKeyCode: 191, text: "/" },
+  Slash: { key: "/", code: "Slash", windowsVirtualKeyCode: 191, text: "/" },
 };
 
 const pressKey = async (cdp, name) => {
