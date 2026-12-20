@@ -41,8 +41,13 @@ const listing = (feeUsd: number, price: Price): Listing => ({
 
 const planName = (label: string) => label.replace(/ \(assumed same as [^)]*\)$/, "");
 
+const cheapestPerPlan = (plans: NonNullable<PlanPrices["plans"]>) =>
+  [...Map.groupBy(plans, (entry) => entry.plan).values()].map((group) =>
+    group.reduce((a, b) => (b.usdPerMtok < a.usdPerMtok ? b : a)),
+  );
+
 const listingsFromPlans = (modelId: string, { plans = [], poolRate = 1 }: PlanPrices) =>
-  plans.map((entry) =>
+  cheapestPerPlan(plans).map((entry) =>
     listing(entry.feeUsd, {
       plan: entry.plan,
       modelId,
