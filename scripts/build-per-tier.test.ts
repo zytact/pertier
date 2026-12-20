@@ -124,7 +124,9 @@ test("rejects a turn that used no tokens", () => {
 test("keeps the cheapest price when one observation lists a plan more than once", () => {
   const perTier = buildPerTier(
     snapshotWith([
-      price("gpt@high", { plans: [{ ...pro500, usdPerMtok: 0.3 }, pro500, pro500] }),
+      price("gpt@high", {
+        plans: [{ ...pro500, usdPerMtok: 0.3 }, pro500, { ...pro500, usdPerMtok: 0.2 }],
+      }),
       turn("gpt@high", 1, 1),
     ]),
   );
