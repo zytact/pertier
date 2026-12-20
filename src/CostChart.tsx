@@ -37,7 +37,7 @@ export function CostChart({ rows, view, max }: Props) {
                   key={effort.effort}
                   data-testid="effort-row"
                   data-effort={effort.effort}
-                  className="grid grid-cols-[56px_1fr] items-center gap-x-3 text-sm sm:grid-cols-[64px_1fr_260px]"
+                  className="grid grid-cols-[64px_1fr] items-center gap-x-3 text-sm sm:grid-cols-[64px_1fr_260px]"
                 >
                   <span className="text-xs text-fg-2">{effort.effort}</span>
                   <span className="h-2.5 rounded-sm bg-line">

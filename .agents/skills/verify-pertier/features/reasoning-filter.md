@@ -1,6 +1,6 @@
 # Reasoning filter
 
-Toggles in the sidebar's "Reasoning" section hide or show each effort level (none, minimal, low, medium, high, xhigh, max, default). A hidden effort is struck through. The chart re-sorts on the efforts still shown and drops models with none left.
+Toggles in the sidebar's "Reasoning" section hide or show each effort level (none, minimal, low, medium, high, xhigh, max, persistent, default). A hidden effort is struck through. The chart re-sorts on the efforts still shown and drops models with none left.
 
 ## Sub-features
 

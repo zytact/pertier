@@ -121,6 +121,26 @@ test("rejects a turn that used no tokens", () => {
   expect(() => buildPerTier(snapshot)).toThrow(/used tokens/);
 });
 
+test("keeps the cheapest price when one observation lists a plan more than once", () => {
+  const perTier = buildPerTier(
+    snapshotWith([
+      price("gpt@high", {
+        plans: [{ ...pro500, usdPerMtok: 0.3 }, pro500, { ...pro500, usdPerMtok: 0.2 }],
+      }),
+      turn("gpt@high", 1, 1),
+    ]),
+  );
+  expect(perTier.prices).toEqual([
+    {
+      plan: "ChatGPT Pro 500",
+      modelId: "gpt",
+      confidence: "low",
+      kind: "perMtok",
+      usdPerMtok: 0.01,
+    },
+  ]);
+});
+
 test("rejects a model priced twice on one plan", () => {
   const snapshot = snapshotWith([
     price("gpt@high", { plans: [pro500] }),

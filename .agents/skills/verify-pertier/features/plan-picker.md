@@ -23,7 +23,7 @@ The user picks which subscriptions to compare. Every plan starts selected. Click
 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
-node $D open /
+node $D open
 node $D text '[data-testid="plan-count"]'
 node $D click 'button[aria-label="Select no plans"]'
 node $D text main
@@ -46,4 +46,4 @@ Proof: the count starts at "64 of 64" (in the 2026-11-21 snapshot) with 64 plan 
 ## Gotchas
 
 - A plan section only appears when the plan has rows for the shown reasoning efforts, so the section count can be lower than the selected count.
-- `/` does nothing while focus is in an input. Run `press /` right after `open`.
+- `/` does nothing while focus is in an input. Run `press Slash` right after `open`.

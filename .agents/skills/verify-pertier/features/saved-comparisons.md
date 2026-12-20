@@ -24,7 +24,7 @@ A "Comparisons" section above "Plans" in the sidebar saves the current plan and 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
 ROWS='[...document.querySelectorAll("[data-testid=comparison]")].map((b) => b.innerText + ":" + b.getAttribute("aria-pressed"))'
-node $D open /
+node $D open
 while [ "$(node $D count '[data-testid="comparison"]')" != 0 ]; do node $D click 'button[aria-label^="Delete "]'; done
 node $D click 'button[aria-label="Select no plans"]'
 node $D click '[data-testid="plan"] :: Claude Pro'
@@ -39,7 +39,7 @@ node $D type 'input[aria-label="Comparison name"]' Usual
 node $D press Enter
 node $D eval "$ROWS"
 node $D click 'button[aria-label="Select all plans"]'
-node $D open /
+node $D open
 node $D eval "$ROWS"
 node $D click '[data-testid="comparison"] :: Usual'
 node $D eval '[location.search, [...document.querySelectorAll("[data-testid=plan-section]")].map((s) => s.getAttribute("aria-label") + " => " + [...s.querySelectorAll("[data-testid=model-row] h3")].map((h) => h.textContent).join(","))]'
@@ -54,7 +54,7 @@ node $D click 'button[aria-label="Save this comparison"]'
 node $D type 'input[aria-label="Comparison name"]' Usual
 node $D press Enter
 export PERTIER_VIEWPORT=390x844
-node $D open /
+node $D open
 node $D click 'aside button[aria-expanded]'
 node $D click '[data-testid="comparison"] :: Usual'
 node $D eval '[document.querySelector("aside button[aria-expanded]").getAttribute("aria-expanded"), document.querySelector("aside button[aria-expanded]").innerText]'

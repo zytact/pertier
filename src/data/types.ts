@@ -6,6 +6,7 @@ export const EFFORTS = [
   "high",
   "xhigh",
   "max",
+  "persistent",
   "default",
 ] as const;
 
