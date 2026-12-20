@@ -77,24 +77,13 @@ export default function App() {
   const shownModelCount = modelItems.filter((item) => models.selected.has(item.key)).length;
 
   const shownPlans = data.plans.filter((plan) => plans.selected.has(plan.name));
-  const mismatch =
-    view.unit === "turn"
-      ? findMismatch(data, shownPlans, {
-          efforts: shownEfforts,
-          models: models.selected,
-          countResets,
-        })
-      : undefined;
+  const filters = { efforts: shownEfforts, models: models.selected, countResets };
+  const mismatch = view.unit === "turn" ? findMismatch(data, shownPlans, filters) : undefined;
 
   const sections = shownPlans
     .map((plan) => ({
       plan,
-      rows: costsOnPlan(data, plan, {
-        unit: view.unit,
-        efforts: shownEfforts,
-        models: models.selected,
-        countResets,
-      }),
+      rows: costsOnPlan(data, plan, { ...filters, unit: view.unit }),
     }))
     .filter(({ rows }) => rows.length > 0);
   const max = Math.max(
