@@ -7,5 +7,5 @@ for name in relay dev; do
   [ -f "$pidfile" ] && stop_tree "$(cat "$pidfile")"
   rm -f "$pidfile" "$STATE/$name.log"
 done
-[ "$PLATFORM" = unproven ] || kill_browser
+kill_browser
 echo "cleaned up. evidence kept in $EVIDENCE"

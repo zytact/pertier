@@ -21,7 +21,7 @@ It starts `vp dev` on `127.0.0.1:5199` and a headless Edge with its own profile,
 .agents/skills/verify-pertier/scripts/doctor.sh
 ```
 
-Read-only. Every line must say `ok`: the dev server pid is alive, the port serves the `pertier` page, the relay pid is alive, the browser answers over CDP and it has a page target. Run it first whenever a drive command fails.
+Read-only. Every line must say `ok`: the dev server pid is alive, the port serves the `pertier` page, the relay pid is alive (WSL only), the browser answers over CDP and it has a page target. Run it first whenever a drive command fails.
 
 ## Drive
 
@@ -69,7 +69,7 @@ It closes the browser over CDP, kills the relay and dev server process trees it 
 - Windows, from Git Bash (`scripts/windows.sh`). Proven on Windows 11. `Start-Process` starts the dev server through `cmd.exe` and Edge, both hidden, so they outlive the calling shell. Edge listens on `PERTIER_CDP_PORT` itself, with no relay. `dev.pid` holds a Windows PID, and cleanup ends its tree with `taskkill /T`.
 - WSL (Ubuntu, `scripts/wsl.sh`). Edge picks a free port and `cdp-relay.mjs` forwards it. Read [wsl.md](wsl.md) when a WSL launch or cleanup fails.
 
-On plain Linux `launch.sh` exits with a message, because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
+On plain Linux every script exits with a message, because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
 
 ## Features
 

@@ -12,4 +12,5 @@ elif [[ "$(uname -s)" == MINGW* ]]; then
 else
   PLATFORM=unproven
 fi
-[ "$PLATFORM" = unproven ] || source "$SKILL_DIR/scripts/$PLATFORM.sh"
+[ "$PLATFORM" != unproven ] || { echo "The verify scripts are only proven on WSL and Windows (Git Bash). Run /maintain-verification-skill on this machine to add its route." >&2; exit 1; }
+source "$SKILL_DIR/scripts/$PLATFORM.sh"
