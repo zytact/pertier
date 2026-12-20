@@ -29,7 +29,8 @@ Read-only. Every line must say `ok`: the dev server pid is alive, the port serve
 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
-node $D open /                         # navigate, wait for load, print the URL
+node $D open                           # navigate to /, wait for load, print the URL
+node $D open "/?plan=Claude%20Ultra"   # a path must carry more than a bare / on Git Bash
 node $D wait '[data-testid="x"]'       # wait for a visible match
 node $D click 'aside button :: Claude Ultra'  # " :: text" keeps matches with a line equal to it
 node $D click 'button[aria-pressed]'   # real click at the element center

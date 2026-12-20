@@ -23,7 +23,7 @@ The user picks which subscriptions to compare. Every plan starts selected. Click
 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
-node $D open /
+node $D open
 node $D text '[data-testid="plan-count"]'
 node $D click 'button[aria-label="Select no plans"]'
 node $D text main

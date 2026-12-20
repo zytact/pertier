@@ -15,12 +15,12 @@ The sun button in the header switches between light and dark. The page starts in
 
 ```bash
 D=".agents/skills/verify-pertier/scripts/drive.mjs"
-node $D open /
+node $D open
 node $D eval 'getComputedStyle(document.body).backgroundColor'
 node $D click 'button[aria-label^="Switch to"]'
 node $D eval '[document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]'
 node $D shot .verify/evidence/<run>/theme-toggled.png
-node $D open /
+node $D open
 node $D eval 'document.documentElement.dataset.theme'
 ```
 
