@@ -12,7 +12,7 @@ A turn is whatever people usually ask a model for, so it isn't the same amount o
 
 ## How to get to it (user POV)
 
-- Open Cost per turn or Turns per month with any plan picked.
+- Open Cost per turn or Turns per month. The note shows even with nothing picked.
 - For the flag, pick plans and models that disagree, such as Claude Pro, Google AI Pro and ChatGPT Plus with Opus 5.5, Gemini 4 Neon and GPT-6.3 Astra.
 
 ## Driving it with drive.mjs
@@ -31,12 +31,13 @@ node $D click 'aside button :: low'
 node $D click '[data-testid="mismatch-note"] button'
 node $D eval 'location.search'
 node $D count '[data-testid="turn-note"]'
+node $D count '[data-testid="mismatch-note"]'
 node $D click 'nav[aria-label="Views"] button :: Cost per turn'
 node $D click '[data-testid="turn-note"] button'
 node $D eval 'location.search'
 ```
 
-Proof: the flag's turns multiple and task counts match `turnsPerMonth` and `tasksPerMonth` from `expected.mjs` for the named models and effort, rounded the way the page shows them. With these picks, turning off low hides the flag, because at medium Astra leads tasks by only 1.05x (296 vs 282), and turning low back on brings it back. Both buttons land on `view=tasks` with the same `plan` and `model` params, and the task view shows neither note nor flag.
+Proof: the flag's turns multiple and task counts match `turnsPerMonth` and `tasksPerMonth` from `expected.mjs` for the named models and effort, rounded the way the page shows them. With these picks, turning off low hides the flag, because Astra's task lead at medium, high and xhigh is only 1.05x, 1.04x and 1.07x, and turning low back on brings it back. Both buttons land on `view=tasks` with the same `plan` and `model` params, and the task view shows neither note nor flag.
 
 ## Gotchas
 
