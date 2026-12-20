@@ -9,6 +9,7 @@ One file per user-facing feature of pertier. Each says how a user reaches the fe
 | Saved comparisons                 | [saved-comparisons.md](saved-comparisons.md)   | Sidebar "Comparisons" section with "Save", name field, saved rows, the rename pencil and "×", phone "Plans" toggle         |
 | Cost per turn                     | [cost-per-turn.md](cost-per-turn.md)           | "Cost per turn" tab (default), `?view=cost`                                                                                |
 | Turns per month                   | [turns-per-month.md](turns-per-month.md)       | "Turns per month" tab, `?view=turns`                                                                                       |
+| Turn caveat                       | [turn-caveat.md](turn-caveat.md)               | Note and "Tasks per month" button on the turn views, mismatch flag with "See tasks"                                        |
 | Cost per task and tasks per month | [cost-per-task.md](cost-per-task.md)           | "Cost per task" and "Tasks per month" tabs, `?view=task`, `?view=tasks`                                                    |
 | Reasoning filter                  | [reasoning-filter.md](reasoning-filter.md)     | Sidebar "Reasoning" toggles                                                                                                |
 | Limit resets                      | [limit-resets.md](limit-resets.md)             | Sidebar "Count limit resets" checkbox, `?resets=on`                                                                        |
