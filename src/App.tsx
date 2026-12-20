@@ -6,10 +6,11 @@ import { CostChart } from "./CostChart.tsx";
 import { costsOnPlan } from "./cost.ts";
 import { EFFORTS, type EffortLevel, type LimitResets } from "./data/types.ts";
 import { perTier as data } from "./data/generated.ts";
-import { formatFee } from "./format.ts";
+import { formatCount, formatFee, formatMultiple } from "./format.ts";
+import { findMismatch } from "./mismatch.ts";
 import { readParams, useUrlSelection, writeParams } from "./selection.ts";
 import { ThemeToggle } from "./ThemeToggle.tsx";
-import { VIEWS, type View } from "./view.ts";
+import { TASKS_VIEW, VIEWS, type View } from "./view.ts";
 
 const efforts = EFFORTS.filter((effort) =>
   data.models.some((model) => model.efforts.some((entry) => entry.effort === effort)),
@@ -75,8 +76,17 @@ export default function App() {
 
   const shownModelCount = modelItems.filter((item) => models.selected.has(item.key)).length;
 
-  const sections = data.plans
-    .filter((plan) => plans.selected.has(plan.name))
+  const shownPlans = data.plans.filter((plan) => plans.selected.has(plan.name));
+  const mismatch =
+    view.unit === "turn"
+      ? findMismatch(data, shownPlans, {
+          efforts: shownEfforts,
+          models: models.selected,
+          countResets,
+        })
+      : undefined;
+
+  const sections = shownPlans
     .map((plan) => ({
       plan,
       rows: costsOnPlan(data, plan, {
@@ -236,6 +246,40 @@ export default function App() {
                 {view.description} Models are sorted cheapest first within each plan, and every plan
                 shares one scale.
               </p>
+              {view.unit === "turn" && (
+                <p data-testid="turn-note" className="max-w-[62ch] text-sm text-fg-2">
+                  A turn isn't the same amount of work on every model. It's whatever people usually
+                  ask that model for. To compare plans on the same job, see{" "}
+                  <button
+                    type="button"
+                    onClick={() => selectView(TASKS_VIEW)}
+                    className="text-fg underline underline-offset-2"
+                  >
+                    Tasks per month
+                  </button>
+                  .
+                </p>
+              )}
+              {mismatch && (
+                <p
+                  data-testid="mismatch-note"
+                  className="mt-2 max-w-[62ch] rounded-r-md border-l-2 border-warn bg-warn-surface px-3 py-2.5 text-sm"
+                >
+                  <span className="font-semibold">{mismatch.moreTurns.model.name}</span> gives{" "}
+                  {formatMultiple(mismatch.moreTurns.turns / mismatch.moreTasks.turns)} the turns of{" "}
+                  <span className="font-semibold">{mismatch.moreTasks.model.name}</span> here, but{" "}
+                  {mismatch.moreTasks.model.name} gets through more tasks:{" "}
+                  {formatCount(mismatch.moreTasks.tasks)} a month vs{" "}
+                  {formatCount(mismatch.moreTurns.tasks)} at {mismatch.effort} effort.{" "}
+                  <button
+                    type="button"
+                    onClick={() => selectView(TASKS_VIEW)}
+                    className="underline underline-offset-2"
+                  >
+                    See tasks
+                  </button>
+                </p>
+              )}
               {countResets && data.resets.length > 0 && (
                 <p data-testid="reset-note" className="max-w-[62ch] text-sm text-fg-2">
                   Counting the early limit resets from the 30 days before the snapshot:{" "}

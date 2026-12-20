@@ -9,6 +9,8 @@
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-accent: var(--accent);
+  --color-warn: var(--warn);
+  --color-warn-surface: var(--warn-surface);
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -22,6 +24,8 @@
   --line: light-dark(#e8e4df, #1c1a18);
   --line-2: light-dark(#ccc5be, #36312d);
   --accent: light-dark(#806047, #c5ac98);
+  --warn: light-dark(#b7791f, #d69e2e);
+  --warn-surface: light-dark(#fbf3e4, #2a2010);
 }
 
 :root[data-theme="light"] {
