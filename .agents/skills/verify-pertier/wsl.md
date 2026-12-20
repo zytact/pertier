@@ -6,4 +6,4 @@
 - Edge picks a free port with `--remote-debugging-port=0` and writes it on the first line of `DevToolsActivePort` in the profile. `launch.sh` reads it there and starts `cdp-relay.mjs`, because WSL in NAT mode cannot reach Windows `127.0.0.1`.
 - Edge on Windows reaches the WSL dev server at `http://localhost:5199`.
 - Each relay connection starts one `powershell.exe`, so every drive command takes about a second.
-- If cleanup leaves Edge running, the `taskkill` fallback in `wsl_kill_browser` matches only command lines that contain `verify-pertier`. Never kill other `msedge.exe` processes, since the person's own browser may be Edge.
+- If cleanup leaves Edge running, the `taskkill` fallback in `kill_browser` in `scripts/wsl.sh` matches only command lines that contain `verify-pertier`. Never kill other `msedge.exe` processes, since the person's own browser may be Edge.

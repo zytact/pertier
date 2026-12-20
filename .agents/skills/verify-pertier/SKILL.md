@@ -13,7 +13,7 @@ pertier is one static web page. The only surface is the browser UI. There is no 
 .agents/skills/verify-pertier/scripts/launch.sh
 ```
 
-It starts `vp dev` on `127.0.0.1:5199` and a headless Edge with its own profile, then relays CDP to `127.0.0.1:9339`. Ready when it prints `ready app=http://localhost:5199/ cdp=127.0.0.1:9339`. Override the ports with `PERTIER_APP_PORT` and `PERTIER_CDP_PORT`, and pass the same values to every later command. With different ports, two instances run side by side. It refuses to start while `.verify/dev.pid` exists, so run cleanup first.
+It starts `vp dev` on `127.0.0.1:5199` and a headless Edge with its own profile, with CDP on `127.0.0.1:9339`. Ready when it prints `ready app=http://localhost:5199/ cdp=127.0.0.1:9339`. Override the ports with `PERTIER_APP_PORT` and `PERTIER_CDP_PORT`, and pass the same values to every later command. With different ports, two instances run side by side. It refuses to start while `.verify/dev.pid` exists, so run cleanup first.
 
 ## Doctor
 
@@ -59,11 +59,16 @@ Save screenshots and command output under `.verify/evidence/<run-name>/`. Git ig
 .agents/skills/verify-pertier/scripts/cleanup.sh
 ```
 
-It closes the browser over CDP, kills the relay and dev server process groups it started from their pid files, then kills any leftover `msedge.exe` whose command line contains `verify-pertier`. It removes the pid and log files and keeps `.verify/evidence/` and the browser profile.
+It closes the browser over CDP, kills the relay and dev server process trees it started from their pid files, then kills any leftover `msedge.exe` whose command line contains `verify-pertier`. It removes the pid and log files and keeps `.verify/evidence/` and the browser profile.
 
 ## Machines
 
-Proven on WSL (Ubuntu). There the scripts start Microsoft Edge on Windows, headless, with a profile under `%LOCALAPPDATA%\verify-pertier\profile`. Read [wsl.md](wsl.md) when a WSL launch or cleanup fails. On plain Linux `launch.sh` exits with a message, because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
+`scripts/env.sh` picks the route and sources its file. Both routes start Microsoft Edge on Windows, headless, with a profile under `%LOCALAPPDATA%\verify-pertier\profile`.
+
+- Windows, from Git Bash (`scripts/windows.sh`). Proven on Windows 11. `Start-Process` starts the dev server through `cmd.exe` and Edge, both hidden, so they outlive the calling shell. Edge listens on `PERTIER_CDP_PORT` itself, with no relay. `dev.pid` holds a Windows PID, and cleanup ends its tree with `taskkill /T`.
+- WSL (Ubuntu, `scripts/wsl.sh`). Edge picks a free port and `cdp-relay.mjs` forwards it. Read [wsl.md](wsl.md) when a WSL launch or cleanup fails.
+
+On plain Linux `launch.sh` exits with a message, because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
 
 ## Features
 
