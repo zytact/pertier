@@ -1596,14 +1596,14 @@ export const perTier: PerTier = {
         {
           "effort": "high",
           "apiUsdPerTurn": 0.023302115999999998,
-          "apiUsdPerTask": null,
+          "apiUsdPerTask": 0.03903785110272725,
           "tokensPerTurn": 5790004,
           "users": 282
         },
         {
           "effort": "xhigh",
           "apiUsdPerTurn": 0.024555964,
-          "apiUsdPerTask": null,
+          "apiUsdPerTask": 0.05179528597812125,
           "tokensPerTurn": 5484180,
           "users": 90
         },
@@ -3914,8 +3914,8 @@ export const perTier: PerTier = {
       "seller": "Anthropic",
       "source": "claude-resets.com",
       "sourceUrl": "https://claude-resets.com/data/resets.json",
-      "count": 0,
-      "boost": 1,
+      "count": 1,
+      "boost": 1.2333333333333334,
       "boostByModel": {}
     },
     {
