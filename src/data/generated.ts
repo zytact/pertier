@@ -229,26 +229,6 @@ export const perTier: PerTier = {
       "feeUsd": 10
     },
     {
-      "name": "Tencent Token Plan Lite",
-      "seller": "Tencent",
-      "feeUsd": 7
-    },
-    {
-      "name": "Tencent Token Plan Standard",
-      "seller": "Tencent",
-      "feeUsd": 17
-    },
-    {
-      "name": "Tencent Token Plan Pro",
-      "seller": "Tencent",
-      "feeUsd": 51
-    },
-    {
-      "name": "Tencent Token Plan Max",
-      "seller": "Tencent",
-      "feeUsd": 103
-    },
-    {
       "name": "X Plus",
       "seller": "X",
       "feeUsd": 8
@@ -1544,21 +1524,6 @@ export const perTier: PerTier = {
       ]
     },
     {
-      "id": "hy-4",
-      "name": "Hy4",
-      "lab": "Tencent",
-      "color": "#2E7D9A",
-      "efforts": [
-        {
-          "effort": "high",
-          "apiUsdPerTurn": 0.40331219499999993,
-          "apiUsdPerTask": 1.3856655351292202,
-          "tokensPerTurn": 6605947,
-          "users": 11
-        }
-      ]
-    },
-    {
       "id": "hy-4-flash",
       "name": "Hy4 Flash",
       "lab": "Tencent",
@@ -1942,7 +1907,7 @@ export const perTier: PerTier = {
         {
           "effort": "max",
           "apiUsdPerTurn": 3.2410136,
-          "apiUsdPerTask": 13.488992222387987,
+          "apiUsdPerTask": 13.48899222238799,
           "tokensPerTurn": 8406072,
           "users": 10420
         }
@@ -2723,13 +2688,6 @@ export const perTier: PerTier = {
       "confidence": "medium",
       "kind": "perMtok",
       "usdPerMtok": 0.28248588
-    },
-    {
-      "plan": "Command Code GOAT",
-      "modelId": "hy-4",
-      "confidence": "medium",
-      "kind": "perMtok",
-      "usdPerMtok": 0.03705076
     },
     {
       "plan": "Command Code GOAT",
@@ -3881,13 +3839,6 @@ export const perTier: PerTier = {
     },
     {
       "plan": "OpenCode Go",
-      "modelId": "hy-4",
-      "confidence": "high",
-      "kind": "perMtok",
-      "usdPerMtok": 0.012349166666666666
-    },
-    {
-      "plan": "OpenCode Go",
       "modelId": "kimi-k3",
       "confidence": "high",
       "kind": "perMtok",
@@ -3962,13 +3913,6 @@ export const perTier: PerTier = {
       "confidence": "high",
       "kind": "perMtok",
       "usdPerMtok": 0.009800000000000001
-    },
-    {
-      "plan": "OpenCode Go Plus",
-      "modelId": "hy-4",
-      "confidence": "high",
-      "kind": "perMtok",
-      "usdPerMtok": 0.012349166666666666
     },
     {
       "plan": "OpenCode Go Plus",
@@ -4067,34 +4011,6 @@ export const perTier: PerTier = {
       "confidence": "high",
       "kind": "perMtok",
       "usdPerMtok": 0.058139535
-    },
-    {
-      "plan": "Tencent Token Plan Lite",
-      "modelId": "hy-4",
-      "confidence": "medium",
-      "kind": "perMtok",
-      "usdPerMtok": 0.08104488
-    },
-    {
-      "plan": "Tencent Token Plan Max",
-      "modelId": "hy-4",
-      "confidence": "medium",
-      "kind": "perMtok",
-      "usdPerMtok": 0.07500110188679246
-    },
-    {
-      "plan": "Tencent Token Plan Pro",
-      "modelId": "hy-4",
-      "confidence": "medium",
-      "kind": "perMtok",
-      "usdPerMtok": 0.07474301772151898
-    },
-    {
-      "plan": "Tencent Token Plan Standard",
-      "modelId": "hy-4",
-      "confidence": "medium",
-      "kind": "perMtok",
-      "usdPerMtok": 0.07570126153846155
     },
     {
       "plan": "X Plus",
