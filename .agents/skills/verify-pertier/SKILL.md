@@ -5,7 +5,7 @@ description: Drive the pertier web app (a static Vite + React page that shows wh
 
 # Verify pertier
 
-pertier is one static web page. The only surface is the browser UI. There is no backend, no auth and no database. The page reads `src/data/generated.ts`, which `pnpm refresh` (`scripts/refresh-data.ts`) generates from the mypriors.com snapshot. Everything below runs from the repo root.
+pertier is one static web page. The only surface is the browser UI. There is no backend, no auth and no database. The page reads `src/data/generated.ts`, which `pnpm refresh` (`scripts/refresh-data.ts`) generates from the Priors API dataset (`https://mypriors.com/api/v1/dataset`). Everything below runs from the repo root.
 
 ## Launch
 
