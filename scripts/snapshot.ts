@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { CONFIDENCES, EFFORTS } from "../src/data/types.ts";
 
-export const ResetKind = type("'reset' | 'banked' | 'both'");
+const ResetKind = type("'reset' | 'banked' | 'both'");
 
 const ResetEvent = type({
   at: "string.date.iso.parse",
@@ -18,8 +18,6 @@ const PlanResets = type({
   url: "string.url",
   events: ResetEvent.array(),
 });
-
-export type PlanResets = typeof PlanResets.infer;
 
 export const Snapshot = type({
   date: "string",
