@@ -1,4 +1,5 @@
 import { writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import {
   ANTIGRAVITY_RESETS_URL,
   needsGoogleResetsOverride,
@@ -8,7 +9,7 @@ import {
 import { buildPerTier } from "./build-per-tier.ts";
 import { Snapshot } from "./snapshot.ts";
 
-const SNAPSHOT_URL = "https://mypriors.com/api/snapshot";
+const DATASET_URL = "https://mypriors.com/api/v1/dataset";
 const OUTPUT = new URL("../src/data/generated.ts", import.meta.url);
 const HEADERS = { "User-Agent": "pertier-refresh" };
 
@@ -18,10 +19,11 @@ const fetchOk = async (url: string) => {
   return response;
 };
 
-const snapshot = Snapshot.assert(await (await fetchOk(SNAPSHOT_URL)).json());
-if (snapshot.snapshot.planResets && needsGoogleResetsOverride(snapshot.snapshot.planResets)) {
+const dataset = gunzipSync(await (await fetchOk(DATASET_URL)).arrayBuffer());
+const snapshot = Snapshot.assert(JSON.parse(dataset.toString()));
+if (snapshot.planResets && needsGoogleResetsOverride(snapshot.planResets)) {
   const googleResets = parseAntigravityResets(await (await fetchOk(ANTIGRAVITY_RESETS_URL)).text());
-  snapshot.snapshot.planResets = replaceGoogleResets(snapshot.snapshot.planResets, googleResets);
+  snapshot.planResets = replaceGoogleResets(snapshot.planResets, googleResets);
 }
 const perTier = buildPerTier(snapshot);
 writeFileSync(

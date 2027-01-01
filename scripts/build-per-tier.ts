@@ -80,7 +80,7 @@ const listingsFor = (modelId: string, details: object): Listing[] => {
   return [listing(feeUsd, { plan, modelId, confidence, kind: "apiShare", apiShare: ratio })];
 };
 
-export const buildPerTier = ({ snapshot }: Snapshot): PerTier => {
+export const buildPerTier = (snapshot: Snapshot): PerTier => {
   const variants = new Map(snapshot.variants.map((variant) => [variant.id, variant]));
   const labs = new Map(snapshot.labs.map((lab) => [lab.id, lab]));
 

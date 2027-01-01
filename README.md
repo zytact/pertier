@@ -15,7 +15,7 @@ Every filter lives in the URL, so a link reproduces the exact view.
 
 ## Data
 
-`pnpm refresh` runs [`scripts/refresh-data.ts`](scripts/refresh-data.ts). It pulls the snapshot from [Priors](https://mypriors.com/subsidies) and limit resets for Google plans from [antigravityreset.net](https://antigravityreset.net/), validates both with ArkType and writes [`src/data/generated.ts`](src/data/generated.ts). Priors combines average turn sizes from T3 Code telemetry, task costs from Artificial Analysis and plan allowances from Real API Pricing.
+`pnpm refresh` runs [`scripts/refresh-data.ts`](scripts/refresh-data.ts). It pulls the dataset from the [Priors API](https://mypriors.com/docs) and limit resets for Google plans from [antigravityreset.net](https://antigravityreset.net/), validates both with ArkType and writes [`src/data/generated.ts`](src/data/generated.ts). Priors combines average turn sizes from T3 Code telemetry, task costs from Artificial Analysis and plan allowances from Real API Pricing.
 
 The numbers are estimates built on averages. Your own turns may be bigger or smaller.
 

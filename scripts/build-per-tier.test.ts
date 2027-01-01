@@ -16,17 +16,15 @@ const price = (variantId: string, details: object) => ({
   details,
 });
 
-const snapshotWith = (observations: Snapshot["snapshot"]["observations"]): Snapshot => ({
-  snapshot: {
-    date: "2026-11-21",
-    labs: [{ id: "lab", name: "Lab", color: "#2B2B2B" }],
-    models: ["gpt", "fable", "flash", "unpriced"].map((id) => ({ id, name: id, labId: "lab" })),
-    variants: ["gpt", "fable", "flash", "unpriced"].flatMap((modelId) => [
-      { id: `${modelId}@high`, modelId, effort: "high" },
-      { id: `${modelId}@low`, modelId, effort: "low" },
-    ]),
-    observations,
-  },
+const snapshotWith = (observations: Snapshot["observations"]): Snapshot => ({
+  date: "2026-11-21",
+  labs: [{ id: "lab", name: "Lab", color: "#2B2B2B" }],
+  models: ["gpt", "fable", "flash", "unpriced"].map((id) => ({ id, name: id, labId: "lab" })),
+  variants: ["gpt", "fable", "flash", "unpriced"].flatMap((modelId) => [
+    { id: `${modelId}@high`, modelId, effort: "high" },
+    { id: `${modelId}@low`, modelId, effort: "low" },
+  ]),
+  observations,
 });
 
 const pro500 = { plan: "ChatGPT Pro 500", feeUsd: 500, usdPerMtok: 0.01, confidence: "low" };
@@ -152,13 +150,13 @@ test("rejects a model priced twice on one plan", () => {
 
 test("rejects an effort level the page does not know", () => {
   const snapshot = snapshotWith([price("gpt@high", { plans: [pro500] }), turn("gpt@high", 1, 1)]);
-  snapshot.snapshot.variants[0].effort = "turbo";
+  snapshot.variants[0].effort = "turbo";
   expect(() => buildPerTier(snapshot)).toThrow(/turbo/);
 });
 
 test("rejects limit resets that match no plan's seller", () => {
   const snapshot = snapshotWith([price("gpt@high", { plans: [pro500] }), turn("gpt@high", 1, 1)]);
-  snapshot.snapshot.planResets = [
+  snapshot.planResets = [
     { labId: "lab", source: "Tracker", url: "https://example.com/resets", events: [] },
   ];
   expect(() => buildPerTier(snapshot)).toThrow("Limit resets for a seller with no plan: Lab");

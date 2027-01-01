@@ -22,21 +22,19 @@ const PlanResets = type({
 export type PlanResets = typeof PlanResets.infer;
 
 export const Snapshot = type({
-  snapshot: {
-    date: "string",
-    "generatedAt?": "string.date.iso.parse",
-    labs: type({ id: "string", name: "string", color: /^#[0-9a-fA-F]{6}$/ }).array(),
-    models: type({ id: "string", name: "string", labId: "string" }).array(),
-    variants: type({ id: "string", modelId: "string", effort: "string" }).array(),
-    observations: type({
-      benchmarkId: "string",
-      "variantId?": "string",
-      value: "number | null",
-      "costUsd?": "number",
-      "details?": "object",
-    }).array(),
-    "planResets?": PlanResets.array(),
-  },
+  date: "string",
+  "generatedAt?": "string.date.iso.parse",
+  labs: type({ id: "string", name: "string", color: /^#[0-9a-fA-F]{6}$/ }).array(),
+  models: type({ id: "string", name: "string", labId: "string" }).array(),
+  variants: type({ id: "string", modelId: "string", effort: "string" }).array(),
+  observations: type({
+    benchmarkId: "string",
+    "variantId?": "string",
+    value: "number | null",
+    "costUsd?": "number",
+    "details?": "object",
+  }).array(),
+  "planResets?": PlanResets.array(),
 });
 
 export type Snapshot = typeof Snapshot.infer;

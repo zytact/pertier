@@ -52,7 +52,7 @@ export const limitResets = ({
   labs,
   models,
   planResets = [],
-}: Snapshot["snapshot"]): LimitResets[] => {
+}: Snapshot): LimitResets[] => {
   const now = (generatedAt ?? new Date(`${date}T23:59:59Z`)).getTime();
   const labNames = new Map(labs.map((lab) => [lab.id, lab.name]));
   return planResets.map(({ labId, source, url, events }) => {
