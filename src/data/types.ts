@@ -46,8 +46,7 @@ export type Price = {
 
 export type LimitResets = {
   seller: string;
-  source: string;
-  sourceUrl: string;
+  sources: string[];
   count: number;
   boost: number;
   boostByModel: Record<string, number>;

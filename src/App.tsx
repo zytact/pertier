@@ -24,7 +24,11 @@ const fableNote = (entry: LimitResets) => {
   return fableBoost === undefined ? "" : ` (${multiple(fableBoost)} for Fable models)`;
 };
 
-const resetSellers = new Intl.ListFormat("en-US").format(data.resets.map((entry) => entry.seller));
+const listFormat = new Intl.ListFormat("en-US");
+const resetSellers = listFormat.format(data.resets.map((entry) => entry.seller));
+const resetSources = listFormat.formatToParts(
+  new Set(data.resets.flatMap((entry) => entry.sources)),
+);
 const allModels = data.models.map((model) => model.id);
 
 const planItems = data.plans.map((plan) => ({
@@ -319,14 +323,15 @@ export default function App() {
               FrontierCode 2.0 task costs from Artificial Analysis, and plan allowances from Real
               API Pricing.
               {data.resets.length > 0 && " Limit resets from "}
-              {data.resets.map((entry, index) => (
-                <span key={entry.seller}>
-                  {index > 0 && " and "}
-                  <a href={entry.sourceUrl} className="text-fg-2 hover:text-fg">
-                    {entry.source}
+              {resetSources.map(({ type, value }) =>
+                type === "element" ? (
+                  <a key={value} href={`https://${value}`} className="text-fg-2 hover:text-fg">
+                    {value}
                   </a>
-                </span>
-              ))}
+                ) : (
+                  value
+                ),
+              )}
               {data.resets.length > 0 && "."}
             </p>
             <p>

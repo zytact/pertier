@@ -4544,24 +4544,29 @@ export const perTier: PerTier = {
   "resets": [
     {
       "seller": "Anthropic",
-      "source": "claude-resets.com",
-      "sourceUrl": "https://claude-resets.com/data/resets.json",
+      "sources": [
+        "claude-resets.com"
+      ],
       "count": 1,
       "boost": 1.2333333333333334,
       "boostByModel": {}
     },
     {
       "seller": "Google",
-      "source": "claude-resets.com and gemini-resets.com",
-      "sourceUrl": "https://gemini-resets.com/",
+      "sources": [
+        "claude-resets.com",
+        "gemini-resets.com"
+      ],
       "count": 3,
       "boost": 1.2460362654320987,
       "boostByModel": {}
     },
     {
       "seller": "OpenAI",
-      "source": "claude-resets.com and codex-resets.com",
-      "sourceUrl": "https://codex-resets.com/",
+      "sources": [
+        "claude-resets.com",
+        "codex-resets.com"
+      ],
       "count": 9,
       "boost": 2.5716084104938273,
       "boostByModel": {}

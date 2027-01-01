@@ -55,13 +55,12 @@ export const limitResets = ({
 }: Snapshot): LimitResets[] => {
   const now = (generatedAt ?? new Date(`${date}T23:59:59Z`)).getTime();
   const labNames = new Map(labs.map((lab) => [lab.id, lab.name]));
-  return planResets.map(({ labId, source, url, events }) => {
+  return planResets.map(({ labId, source, events }) => {
     const { count, weeks, fableWeeks } = weeksGranted(events, now, CLOCKS[labId] ?? "fixed");
     const fableBoost = fableWeeks === undefined ? undefined : boostFrom(fableWeeks);
     return {
       seller: labNames.get(labId) ?? labId,
-      source,
-      sourceUrl: url,
+      sources: source.split(" and "),
       count,
       boost: boostFrom(weeks),
       boostByModel:
