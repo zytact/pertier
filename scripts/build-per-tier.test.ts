@@ -156,9 +156,7 @@ test("rejects an effort level the page does not know", () => {
 
 test("rejects limit resets that match no plan's seller", () => {
   const snapshot = snapshotWith([price("gpt@high", { plans: [pro500] }), turn("gpt@high", 1, 1)]);
-  snapshot.planResets = [
-    { labId: "lab", source: "Tracker", url: "https://example.com/resets", events: [] },
-  ];
+  snapshot.planResets = [{ labId: "lab", source: "example.com", events: [] }];
   expect(() => buildPerTier(snapshot)).toThrow("Limit resets for a seller with no plan: Lab");
 });
 

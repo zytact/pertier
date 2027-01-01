@@ -15,7 +15,6 @@ export type ResetEvent = typeof ResetEvent.infer;
 const PlanResets = type({
   labId: "string",
   source: "string",
-  url: "string.url",
   events: ResetEvent.array(),
 });
 

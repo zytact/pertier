@@ -12,7 +12,7 @@ const snapshotWith = (labId: string, events: ResetEvent[]): Snapshot => ({
   ],
   variants: [],
   observations: [],
-  planResets: [{ labId, source: "Tracker", url: "https://example.com/resets", events }],
+  planResets: [{ labId, source: "one.example and two.example", events }],
 });
 
 const reset = (at: string, extra: Partial<ResetEvent> = {}): ResetEvent => ({
@@ -31,7 +31,12 @@ test("adds a whole week for each reset on top of the weekly limits", () => {
       reset("2026-11-25", { scope: "affected users" }),
     ]),
   );
-  expect(resets).toMatchObject({ seller: "Seller", count: 2, boostByModel: {} });
+  expect(resets).toMatchObject({
+    seller: "Seller",
+    sources: ["one.example", "two.example"],
+    count: 2,
+    boostByModel: {},
+  });
   expect(resets.boost).toBeCloseTo(1 + 2 / (30 / 7));
 });
 

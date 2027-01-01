@@ -7,7 +7,7 @@ A "Count limit resets" checkbox under "Limits" in the sidebar, off by default. W
 - The checkbox, with a hint naming the sellers that have reset data.
 - `?resets=on` in the URL while it is checked.
 - A note under the view description, only while checked: each seller's reset count and boost such as `1.35x`, plus `(1.47x for Fable models)` on Anthropic.
-- The footer links each reset source.
+- The footer names and links each reset source once.
 
 ## How to get to it (user POV)
 

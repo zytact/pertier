@@ -56,8 +56,7 @@ const data: PerTier = {
   resets: [
     {
       seller: "Lab",
-      source: "Tracker",
-      sourceUrl: "https://example.com/resets",
+      sources: ["example.com"],
       count: 3,
       boost: 2,
       boostByModel: { pricey: 4 },
