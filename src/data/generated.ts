@@ -1,7 +1,7 @@
 import type { PerTier } from "./types.ts";
 
 export const perTier: PerTier = {
-  "snapshotDate": "2027-01-01",
+  "snapshotDate": "2027-01-02",
   "plans": [
     {
       "name": "阿里云百炼 Token Plan Lite (¥39)",
@@ -623,30 +623,30 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.07223895,
+          "apiUsdPerTurn": 0.07127353199999999,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2052579,
+          "tokensPerTurn": 2000948,
           "users": 11
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.16681173600000002,
+          "apiUsdPerTurn": 0.0766095,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 6049935,
-          "users": 10
-        },
-        {
-          "effort": "max",
-          "apiUsdPerTurn": 0.106371858,
-          "apiUsdPerTask": null,
-          "tokensPerTurn": 5872950,
+          "tokensPerTurn": 5465983,
           "users": 8
         },
         {
-          "effort": "default",
-          "apiUsdPerTurn": 1.304118822,
+          "effort": "max",
+          "apiUsdPerTurn": 0.11519699400000001,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 5027295,
+          "tokensPerTurn": 6672996,
+          "users": 7
+        },
+        {
+          "effort": "default",
+          "apiUsdPerTurn": 1.0820459759999999,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 4463311,
           "users": 11
         }
       ]
@@ -659,32 +659,10 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "default",
-          "apiUsdPerTurn": 0.150535614,
+          "apiUsdPerTurn": 0.145895892,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 8233780,
-          "users": 190
-        }
-      ]
-    },
-    {
-      "id": "deepseek-v4.1-flash-1214",
-      "name": "DeepSeek V4.1 Flash 1214",
-      "lab": "DeepSeek",
-      "color": "#2F4FB0",
-      "efforts": [
-        {
-          "effort": "high",
-          "apiUsdPerTurn": 0.07766469000000001,
-          "apiUsdPerTask": 0.5053414557797673,
-          "tokensPerTurn": 4782585,
-          "users": 9
-        },
-        {
-          "effort": "max",
-          "apiUsdPerTurn": 0.08160108,
-          "apiUsdPerTask": 0.45713068856369676,
-          "tokensPerTurn": 6349265,
-          "users": 7
+          "tokensPerTurn": 7523261,
+          "users": 220
         }
       ]
     },
@@ -696,37 +674,37 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 1.703007,
+          "apiUsdPerTurn": 3.363647,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 759001,
-          "users": 12
+          "tokensPerTurn": 2521169,
+          "users": 47
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 3.670808,
+          "apiUsdPerTurn": 3.361485,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2391171,
+          "tokensPerTurn": 2159283,
           "users": 22
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 3.93046,
+          "apiUsdPerTurn": 3.714032,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2474010,
-          "users": 82
+          "tokensPerTurn": 2370411,
+          "users": 83
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 9.037933,
+          "apiUsdPerTurn": 8.699135,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3403288,
-          "users": 22
+          "tokensPerTurn": 3266906,
+          "users": 24
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 4.401722,
+          "apiUsdPerTurn": 4.391019,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2896245,
+          "tokensPerTurn": 2918354,
           "users": 18
         }
       ]
@@ -739,38 +717,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 6.57391575,
+          "apiUsdPerTurn": 6.66570075,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1157577,
-          "users": 21
+          "tokensPerTurn": 1152275,
+          "users": 20
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.5684095,
+          "apiUsdPerTurn": 1.63617325,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2044492,
-          "users": 104
+          "tokensPerTurn": 2128912,
+          "users": 101
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 2.061316,
+          "apiUsdPerTurn": 1.988772,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2290749,
-          "users": 350
+          "tokensPerTurn": 2227646,
+          "users": 334
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.59141475,
+          "apiUsdPerTurn": 2.47729275,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2778650,
-          "users": 83
+          "tokensPerTurn": 2740756,
+          "users": 84
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 6.67849425,
+          "apiUsdPerTurn": 7.4087145,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4301985,
-          "users": 57
+          "tokensPerTurn": 5227052,
+          "users": 53
         }
       ]
     },
@@ -782,38 +760,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.8539656,
+          "apiUsdPerTurn": 0.8105226,
           "apiUsdPerTask": 2.116580424756317,
-          "tokensPerTurn": 1143954,
-          "users": 1183
+          "tokensPerTurn": 1042227,
+          "users": 1175
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.8677484,
+          "apiUsdPerTurn": 0.8566156000000001,
           "apiUsdPerTask": 2.686448941081556,
-          "tokensPerTurn": 1441455,
-          "users": 10248
+          "tokensPerTurn": 1423805,
+          "users": 10131
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.8273642,
+          "apiUsdPerTurn": 1.8045723999999999,
           "apiUsdPerTask": 9.635322308119388,
-          "tokensPerTurn": 2966331,
-          "users": 27103
+          "tokensPerTurn": 2923576,
+          "users": 26449
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.8298698,
+          "apiUsdPerTurn": 2.7676697999999997,
           "apiUsdPerTask": 21.41390231508486,
-          "tokensPerTurn": 4575757,
-          "users": 9095
+          "tokensPerTurn": 4484571,
+          "users": 8766
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 6.4049438,
+          "apiUsdPerTurn": 6.3006184,
           "apiUsdPerTask": 43.37407161591389,
-          "tokensPerTurn": 9748565,
-          "users": 4561
+          "tokensPerTurn": 9502400,
+          "users": 4345
         }
       ]
     },
@@ -832,24 +810,17 @@ export const perTier: PerTier = {
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.458515125,
+          "apiUsdPerTurn": 0.289002,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3348505,
-          "users": 9
+          "tokensPerTurn": 1578422,
+          "users": 8
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.421876875,
+          "apiUsdPerTurn": 0.595086975,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2824886,
-          "users": 12
-        },
-        {
-          "effort": "default",
-          "apiUsdPerTurn": 0.30557684999999996,
-          "apiUsdPerTask": null,
-          "tokensPerTurn": 2339339,
-          "users": 12
+          "tokensPerTurn": 4618055,
+          "users": 13
         }
       ]
     },
@@ -861,24 +832,24 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.45454940000000005,
+          "apiUsdPerTurn": 0.44433940000000005,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 514431,
-          "users": 57
+          "tokensPerTurn": 504310,
+          "users": 61
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.9422731999999999,
+          "apiUsdPerTurn": 0.9237374,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 691172,
+          "tokensPerTurn": 696544,
           "users": 26
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.8648543999999998,
+          "apiUsdPerTurn": 1.5205856000000002,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2936368,
-          "users": 50
+          "tokensPerTurn": 2350481,
+          "users": 47
         },
         {
           "effort": "xhigh",
@@ -897,37 +868,37 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 1.1999678,
+          "apiUsdPerTurn": 1.2086972,
           "apiUsdPerTask": 13.185084087250909,
-          "tokensPerTurn": 2153194,
-          "users": 17
+          "tokensPerTurn": 2145334,
+          "users": 18
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.1197128,
+          "apiUsdPerTurn": 1.091425,
           "apiUsdPerTask": 10.07279984736045,
-          "tokensPerTurn": 2369601,
-          "users": 25
+          "tokensPerTurn": 2363868,
+          "users": 27
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 2.6434804,
+          "apiUsdPerTurn": 2.6792406,
           "apiUsdPerTask": 12.01822900910347,
-          "tokensPerTurn": 5067464,
-          "users": 105
+          "tokensPerTurn": 5172902,
+          "users": 102
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.7449352,
+          "apiUsdPerTurn": 2.7900688,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2045393,
-          "users": 15
+          "tokensPerTurn": 2081066,
+          "users": 14
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 4.721758599999999,
+          "apiUsdPerTurn": 4.768904,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 5693118,
+          "tokensPerTurn": 5751455,
           "users": 10
         }
       ]
@@ -940,10 +911,10 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "default",
-          "apiUsdPerTurn": 0.26663272499999996,
+          "apiUsdPerTurn": 0.24155415,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1013965,
-          "users": 9
+          "tokensPerTurn": 990131,
+          "users": 10
         }
       ]
     },
@@ -955,31 +926,31 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.079464825,
+          "apiUsdPerTurn": 0.250379025,
           "apiUsdPerTask": 0.6075033208800404,
-          "tokensPerTurn": 156354,
-          "users": 8
+          "tokensPerTurn": 1408112,
+          "users": 9
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.42340177500000004,
+          "apiUsdPerTurn": 0.55764,
           "apiUsdPerTask": 0.9618429982534096,
-          "tokensPerTurn": 780648,
-          "users": 13
-        },
-        {
-          "effort": "high",
-          "apiUsdPerTurn": 0.5685009,
-          "apiUsdPerTask": 2.5801832922056835,
-          "tokensPerTurn": 2103684,
+          "tokensPerTurn": 974514,
           "users": 12
         },
         {
+          "effort": "high",
+          "apiUsdPerTurn": 0.5607814499999999,
+          "apiUsdPerTask": 2.5801832922056835,
+          "tokensPerTurn": 1851566,
+          "users": 10
+        },
+        {
           "effort": "xhigh",
-          "apiUsdPerTurn": 4.08221805,
+          "apiUsdPerTurn": 1.656633075,
           "apiUsdPerTask": 4.46516215856932,
-          "tokensPerTurn": 6876588,
-          "users": 5
+          "tokensPerTurn": 4278716,
+          "users": 62
         }
       ]
     },
@@ -991,45 +962,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.32237340000000003,
+          "apiUsdPerTurn": 0.2292375,
           "apiUsdPerTask": 1.1646112356162106,
-          "tokensPerTurn": 515441,
-          "users": 27
+          "tokensPerTurn": 462553,
+          "users": 22
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.80996055,
+          "apiUsdPerTurn": 0.73465545,
           "apiUsdPerTask": 4.275768502606093,
-          "tokensPerTurn": 2322831,
-          "users": 71
+          "tokensPerTurn": 2212109,
+          "users": 53
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.29217995,
+          "apiUsdPerTurn": 1.2559547999999998,
           "apiUsdPerTask": 4.912054051146514,
-          "tokensPerTurn": 3773145,
-          "users": 241
+          "tokensPerTurn": 3677263,
+          "users": 201
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.01996615,
+          "apiUsdPerTurn": 2.18638995,
           "apiUsdPerTask": 12.845427485128479,
-          "tokensPerTurn": 3606781,
-          "users": 83
+          "tokensPerTurn": 3875796,
+          "users": 74
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 3.0274437,
+          "apiUsdPerTurn": 3.0211572,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3730388,
+          "tokensPerTurn": 3723089,
           "users": 24
         },
         {
           "effort": "default",
-          "apiUsdPerTurn": 1.45741725,
+          "apiUsdPerTurn": 1.6277628,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3003386,
-          "users": 10
+          "tokensPerTurn": 3391816,
+          "users": 9
         }
       ]
     },
@@ -1041,9 +1012,9 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "default",
-          "apiUsdPerTurn": 1.37117988,
+          "apiUsdPerTurn": 1.37089008,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4424247,
+          "tokensPerTurn": 4424040,
           "users": 11
         }
       ]
@@ -1056,17 +1027,17 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.36432374000000006,
+          "apiUsdPerTurn": 0.36468957999999996,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1110088,
+          "tokensPerTurn": 1115777,
           "users": 5
         },
         {
           "effort": "default",
-          "apiUsdPerTurn": 0.8360641999999999,
+          "apiUsdPerTurn": 0.7558908599999999,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2557849,
-          "users": 49
+          "tokensPerTurn": 2285256,
+          "users": 55
         }
       ]
     },
@@ -1078,9 +1049,9 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "default",
-          "apiUsdPerTurn": 0.08705806999999999,
+          "apiUsdPerTurn": 0.08546609999999999,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2335387,
+          "tokensPerTurn": 2225014,
           "users": 38
         }
       ]
@@ -1100,9 +1071,9 @@ export const perTier: PerTier = {
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 2.7236774000000006,
+          "apiUsdPerTurn": 2.4888996800000003,
           "apiUsdPerTask": 4.526343116210744,
-          "tokensPerTurn": 8387398,
+          "tokensPerTurn": 7519114,
           "users": 11
         }
       ]
@@ -1115,38 +1086,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.014427939999999998,
+          "apiUsdPerTurn": 0.014485959999999999,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 508016,
-          "users": 395
+          "tokensPerTurn": 505225,
+          "users": 409
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.059078740000000005,
+          "apiUsdPerTurn": 0.059912520000000004,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1814784,
-          "users": 243
+          "tokensPerTurn": 1874179,
+          "users": 240
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.07838811999999999,
+          "apiUsdPerTurn": 0.07091106,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2648238,
-          "users": 243
+          "tokensPerTurn": 2380952,
+          "users": 248
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.20360915999999998,
+          "apiUsdPerTurn": 0.20091,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 7722989,
-          "users": 62
+          "tokensPerTurn": 7754689,
+          "users": 64
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.18083886000000002,
+          "apiUsdPerTurn": 0.19575416000000004,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 6158060,
-          "users": 90
+          "tokensPerTurn": 7102092,
+          "users": 93
         }
       ]
     },
@@ -1158,38 +1129,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.8066715,
+          "apiUsdPerTurn": 1.0300405,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1141271,
-          "users": 21
+          "tokensPerTurn": 1410338,
+          "users": 17
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.1140835,
+          "apiUsdPerTurn": 1.133136,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1434755,
-          "users": 58
+          "tokensPerTurn": 1454201,
+          "users": 51
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 4.1340295,
+          "apiUsdPerTurn": 4.4580685,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 6412963,
-          "users": 88
+          "tokensPerTurn": 7020325,
+          "users": 83
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 5.3917475,
+          "apiUsdPerTurn": 5.654822,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 7872441,
-          "users": 49
+          "tokensPerTurn": 8327466,
+          "users": 45
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 20.1724715,
+          "apiUsdPerTurn": 20.2190575,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 34554447,
-          "users": 17
+          "tokensPerTurn": 34400913,
+          "users": 16
         }
       ]
     },
@@ -1201,38 +1172,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.5349168000000001,
+          "apiUsdPerTurn": 0.558899,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2106469,
-          "users": 12
+          "tokensPerTurn": 2224178,
+          "users": 10
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.2746054,
+          "apiUsdPerTurn": 0.27246240000000005,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 801293,
-          "users": 13
+          "tokensPerTurn": 799272,
+          "users": 12
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.542571,
+          "apiUsdPerTurn": 0.6288592,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1728244,
-          "users": 30
+          "tokensPerTurn": 2004528,
+          "users": 28
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.8666628000000001,
+          "apiUsdPerTurn": 0.9329328,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2210789,
-          "users": 8
+          "tokensPerTurn": 2367001,
+          "users": 7
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.2843146,
+          "apiUsdPerTurn": 1.3262448,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2995664,
-          "users": 18
+          "tokensPerTurn": 3038419,
+          "users": 13
         }
       ]
     },
@@ -1244,38 +1215,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.543423,
+          "apiUsdPerTurn": 0.546163,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 244796,
-          "users": 768
+          "tokensPerTurn": 247674,
+          "users": 747
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.714009,
+          "apiUsdPerTurn": 1.725773,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1215845,
-          "users": 784
+          "tokensPerTurn": 1233279,
+          "users": 759
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 3.144453,
+          "apiUsdPerTurn": 3.148495,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2173218,
-          "users": 1370
+          "tokensPerTurn": 2195781,
+          "users": 1356
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 4.468463,
+          "apiUsdPerTurn": 4.426908,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2932069,
-          "users": 545
+          "tokensPerTurn": 2909656,
+          "users": 542
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 4.396443,
+          "apiUsdPerTurn": 4.429072,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2601470,
-          "users": 208
+          "tokensPerTurn": 2653594,
+          "users": 205
         }
       ]
     },
@@ -1287,45 +1258,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "none",
-          "apiUsdPerTurn": 0.00521471,
+          "apiUsdPerTurn": 0.00524537,
           "apiUsdPerTask": 0.1436158885211471,
-          "tokensPerTurn": 248686,
-          "users": 9
+          "tokensPerTurn": 252141,
+          "users": 8
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.00991652,
+          "apiUsdPerTurn": 0.01000818,
           "apiUsdPerTask": 0.007330326490582796,
-          "tokensPerTurn": 638170,
-          "users": 7517
+          "tokensPerTurn": 646834,
+          "users": 7512
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.02068596,
+          "apiUsdPerTurn": 0.02153273,
           "apiUsdPerTask": 0.056315921666744095,
-          "tokensPerTurn": 1413098,
-          "users": 6347
+          "tokensPerTurn": 1473836,
+          "users": 6508
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.03563297,
+          "apiUsdPerTurn": 0.03657643,
           "apiUsdPerTask": 0.09166881393703792,
-          "tokensPerTurn": 2562078,
-          "users": 6039
+          "tokensPerTurn": 2635106,
+          "users": 6232
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.08614263,
+          "apiUsdPerTurn": 0.08659433999999999,
           "apiUsdPerTask": 0.12933936648852348,
-          "tokensPerTurn": 5790478,
-          "users": 1669
+          "tokensPerTurn": 5792664,
+          "users": 1707
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.06757944,
+          "apiUsdPerTurn": 0.06932420000000002,
           "apiUsdPerTask": 0.2241298772006492,
-          "tokensPerTurn": 4241319,
-          "users": 1689
+          "tokensPerTurn": 4360231,
+          "users": 1750
         }
       ]
     },
@@ -1337,38 +1308,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.32599380000000006,
+          "apiUsdPerTurn": 0.32245480000000004,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1210530,
-          "users": 168
+          "tokensPerTurn": 1194757,
+          "users": 174
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.670091,
+          "apiUsdPerTurn": 0.6871164000000001,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2632270,
-          "users": 349
+          "tokensPerTurn": 2728526,
+          "users": 374
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.1200126000000001,
+          "apiUsdPerTurn": 1.104129,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4357552,
-          "users": 463
+          "tokensPerTurn": 4289248,
+          "users": 467
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.1816764,
+          "apiUsdPerTurn": 2.179938,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 9110100,
-          "users": 187
+          "tokensPerTurn": 9136531,
+          "users": 200
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 2.237247,
+          "apiUsdPerTurn": 2.4206764000000005,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 8881580,
-          "users": 69
+          "tokensPerTurn": 9680158,
+          "users": 71
         }
       ]
     },
@@ -1380,38 +1351,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.1938483,
+          "apiUsdPerTurn": 0.19971840000000002,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 982085,
-          "users": 1323
+          "tokensPerTurn": 987270,
+          "users": 1306
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.3647156,
+          "apiUsdPerTurn": 0.3681185,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2030239,
-          "users": 3660
+          "tokensPerTurn": 2066907,
+          "users": 3632
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.5782183000000001,
+          "apiUsdPerTurn": 0.585218,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3011681,
-          "users": 5035
+          "tokensPerTurn": 3022371,
+          "users": 4962
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.6911971000000001,
+          "apiUsdPerTurn": 0.7162033000000001,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3241900,
-          "users": 1170
+          "tokensPerTurn": 3326544,
+          "users": 1188
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.2348116,
+          "apiUsdPerTurn": 1.2871001000000002,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4357741,
-          "users": 344
+          "tokensPerTurn": 4126952,
+          "users": 375
         }
       ]
     },
@@ -1423,38 +1394,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.06685620000000002,
+          "apiUsdPerTurn": 0.07113255,
           "apiUsdPerTask": 0.1066556125306252,
-          "tokensPerTurn": 790612,
-          "users": 3002
+          "tokensPerTurn": 864872,
+          "users": 3083
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.1054575,
+          "apiUsdPerTurn": 0.10548025,
           "apiUsdPerTask": 0.2574807812691339,
-          "tokensPerTurn": 1377396,
-          "users": 6755
+          "tokensPerTurn": 1381269,
+          "users": 6977
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.18808704999999998,
+          "apiUsdPerTurn": 0.18893970000000002,
           "apiUsdPerTask": 0.39185184394450456,
-          "tokensPerTurn": 2583738,
-          "users": 5183
+          "tokensPerTurn": 2592481,
+          "users": 5328
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.3125051,
+          "apiUsdPerTurn": 0.3046661,
           "apiUsdPerTask": 0.5702096533167891,
-          "tokensPerTurn": 4462614,
-          "users": 817
+          "tokensPerTurn": 4347474,
+          "users": 832
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.8044210500000001,
+          "apiUsdPerTurn": 0.8045106000000001,
           "apiUsdPerTask": 1.2925148182201507,
-          "tokensPerTurn": 9334764,
-          "users": 299
+          "tokensPerTurn": 9420805,
+          "users": 307
         }
       ]
     },
@@ -1466,38 +1437,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.4003648,
+          "apiUsdPerTurn": 0.41444359999999997,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 487039,
-          "users": 352
+          "tokensPerTurn": 510547,
+          "users": 349
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.8178631999999999,
+          "apiUsdPerTurn": 0.8462732,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1202944,
-          "users": 1274
+          "tokensPerTurn": 1255240,
+          "users": 1275
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.3587348000000001,
+          "apiUsdPerTurn": 1.3768376,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1898112,
-          "users": 2069
+          "tokensPerTurn": 1948170,
+          "users": 2036
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 2.3783072,
+          "apiUsdPerTurn": 2.3521736,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3345754,
-          "users": 587
+          "tokensPerTurn": 3319529,
+          "users": 573
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 3.1736524000000004,
+          "apiUsdPerTurn": 3.0499636,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4220533,
-          "users": 256
+          "tokensPerTurn": 3935445,
+          "users": 250
         }
       ]
     },
@@ -1509,45 +1480,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "none",
-          "apiUsdPerTurn": 0.53762,
+          "apiUsdPerTurn": 0.5078837,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1785130,
-          "users": 6
+          "tokensPerTurn": 1682438,
+          "users": 7
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.1885512,
+          "apiUsdPerTurn": 0.1866694,
           "apiUsdPerTask": 0.22356119102844949,
-          "tokensPerTurn": 1133976,
-          "users": 11239
+          "tokensPerTurn": 1129506,
+          "users": 11443
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.4636831,
+          "apiUsdPerTurn": 0.46729590000000004,
           "apiUsdPerTask": 0.4577401116991812,
-          "tokensPerTurn": 3008804,
-          "users": 30502
+          "tokensPerTurn": 3044733,
+          "users": 31277
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.7539569,
+          "apiUsdPerTurn": 0.764102,
           "apiUsdPerTask": 0.6579175925962701,
-          "tokensPerTurn": 4645693,
-          "users": 31653
+          "tokensPerTurn": 4730373,
+          "users": 32098
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.8812667000000001,
+          "apiUsdPerTurn": 0.8882214,
           "apiUsdPerTask": 0.8014741106984872,
-          "tokensPerTurn": 5392025,
-          "users": 6895
+          "tokensPerTurn": 5470865,
+          "users": 6957
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.0879518000000001,
+          "apiUsdPerTurn": 1.0915847000000003,
           "apiUsdPerTask": 1.2977524182719569,
-          "tokensPerTurn": 5969340,
-          "users": 1553
+          "tokensPerTurn": 6009484,
+          "users": 1574
         }
       ]
     },
@@ -1559,52 +1530,52 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "none",
-          "apiUsdPerTurn": 1.56103,
+          "apiUsdPerTurn": 1.5839752,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 933888,
-          "users": 24
+          "tokensPerTurn": 962853,
+          "users": 26
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.7335868000000001,
+          "apiUsdPerTurn": 0.7313752,
           "apiUsdPerTask": 0.41399015781676884,
-          "tokensPerTurn": 1135259,
-          "users": 32384
+          "tokensPerTurn": 1137027,
+          "users": 33030
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.209838,
+          "apiUsdPerTurn": 1.2142292000000001,
           "apiUsdPerTask": 1.186036927923554,
-          "tokensPerTurn": 1966335,
-          "users": 91088
+          "tokensPerTurn": 1981277,
+          "users": 94240
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 2.5591032,
+          "apiUsdPerTurn": 2.5733492,
           "apiUsdPerTask": 2.606692407747351,
-          "tokensPerTurn": 4128362,
-          "users": 119414
+          "tokensPerTurn": 4166670,
+          "users": 121320
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 4.02897,
+          "apiUsdPerTurn": 4.0501496,
           "apiUsdPerTask": 3.8334713599410204,
-          "tokensPerTurn": 6585254,
-          "users": 50108
+          "tokensPerTurn": 6642579,
+          "users": 50960
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 5.0016648,
+          "apiUsdPerTurn": 5.049851599999999,
           "apiUsdPerTask": 8.775075517008732,
-          "tokensPerTurn": 8087110,
-          "users": 22085
+          "tokensPerTurn": 8194361,
+          "users": 22478
         },
         {
           "effort": "persistent",
-          "apiUsdPerTurn": 9.364381199999999,
+          "apiUsdPerTurn": 9.2095208,
           "apiUsdPerTask": 25.964329201659353,
-          "tokensPerTurn": 16004857,
-          "users": 52
+          "tokensPerTurn": 15720536,
+          "users": 51
         }
       ]
     },
@@ -1616,24 +1587,24 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.42969389999999996,
+          "apiUsdPerTurn": 0.38726259999999996,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1008012,
+          "tokensPerTurn": 890210,
           "users": 20
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.618271,
+          "apiUsdPerTurn": 0.661217,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1488585,
-          "users": 29
+          "tokensPerTurn": 1635030,
+          "users": 26
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.49907409999999996,
+          "apiUsdPerTurn": 0.6177547,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1212790,
-          "users": 34
+          "tokensPerTurn": 1474999,
+          "users": 33
         }
       ]
     },
@@ -1645,31 +1616,46 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.7215985,
+          "apiUsdPerTurn": 0.6482905,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1196672,
-          "users": 90
+          "tokensPerTurn": 1082325,
+          "users": 110
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.937701,
+          "apiUsdPerTurn": 0.779979,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1533759,
-          "users": 196
+          "tokensPerTurn": 1253214,
+          "users": 197
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.1803245,
+          "apiUsdPerTurn": 1.200741,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1863713,
-          "users": 241
+          "tokensPerTurn": 1915917,
+          "users": 249
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.2554615,
+          "apiUsdPerTurn": 1.2768065,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1956706,
-          "users": 70
+          "tokensPerTurn": 1980056,
+          "users": 75
+        }
+      ]
+    },
+    {
+      "id": "grok-5",
+      "name": "Grok 5",
+      "lab": "xAI",
+      "color": "#7B4FD8",
+      "efforts": [
+        {
+          "effort": "default",
+          "apiUsdPerTurn": 1.8424964000000001,
+          "apiUsdPerTask": null,
+          "tokensPerTurn": 7669246,
+          "users": 81
         }
       ]
     },
@@ -1681,38 +1667,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.01099918,
+          "apiUsdPerTurn": 0.010995209999999998,
           "apiUsdPerTask": 0.09237161953874329,
-          "tokensPerTurn": 539283,
-          "users": 9579
+          "tokensPerTurn": 537052,
+          "users": 9144
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.0248305,
+          "apiUsdPerTurn": 0.02418341,
           "apiUsdPerTask": 0.23401821002590728,
-          "tokensPerTurn": 1417266,
-          "users": 5081
+          "tokensPerTurn": 1373262,
+          "users": 5105
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.06102378,
+          "apiUsdPerTurn": 0.05962191,
           "apiUsdPerTask": 0.5242379678324401,
-          "tokensPerTurn": 3631652,
-          "users": 2660
+          "tokensPerTurn": 3500666,
+          "users": 2673
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.08299423000000002,
+          "apiUsdPerTurn": 0.08211019,
           "apiUsdPerTask": 1.088710123952996,
-          "tokensPerTurn": 4600295,
-          "users": 498
+          "tokensPerTurn": 4495892,
+          "users": 483
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.12369058000000001,
+          "apiUsdPerTurn": 0.12407628,
           "apiUsdPerTask": 2.118042296585397,
-          "tokensPerTurn": 5711568,
-          "users": 214
+          "tokensPerTurn": 5760192,
+          "users": 215
         }
       ]
     },
@@ -1724,9 +1710,9 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.287575283,
+          "apiUsdPerTurn": 0.294363747,
           "apiUsdPerTask": 1.3856655351292202,
-          "tokensPerTurn": 4236478,
+          "tokensPerTurn": 4345690,
           "users": 7
         }
       ]
@@ -1739,9 +1725,9 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "default",
-          "apiUsdPerTurn": 0.43759562,
+          "apiUsdPerTurn": 0.45637748000000006,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2032667,
+          "tokensPerTurn": 2123978,
           "users": 14
         }
       ]
@@ -1754,10 +1740,10 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "high",
-          "apiUsdPerTurn": 2.9424807000000004,
+          "apiUsdPerTurn": 2.9619132,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3397797,
-          "users": 20
+          "tokensPerTurn": 3407834,
+          "users": 18
         }
       ]
     },
@@ -1784,45 +1770,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "minimal",
-          "apiUsdPerTurn": 0.009563884000000002,
+          "apiUsdPerTurn": 0.010075961999999999,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2478426,
-          "users": 24
+          "tokensPerTurn": 2804221,
+          "users": 23
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.00450221,
+          "apiUsdPerTurn": 0.004587872,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 871705,
-          "users": 83
+          "tokensPerTurn": 864210,
+          "users": 88
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.015687392,
+          "apiUsdPerTurn": 0.016800756,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4117020,
-          "users": 134
+          "tokensPerTurn": 4396296,
+          "users": 138
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.029016214,
+          "apiUsdPerTurn": 0.029940778,
           "apiUsdPerTask": 0.03903785110272725,
-          "tokensPerTurn": 6984687,
-          "users": 239
+          "tokensPerTurn": 7183629,
+          "users": 240
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.020852014,
+          "apiUsdPerTurn": 0.022409190000000002,
           "apiUsdPerTask": 0.05179528597812125,
-          "tokensPerTurn": 5475579,
-          "users": 65
+          "tokensPerTurn": 5932253,
+          "users": 63
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.03349786,
+          "apiUsdPerTurn": 0.035434218,
           "apiUsdPerTask": 0.0632437916464243,
-          "tokensPerTurn": 8251378,
-          "users": 234
+          "tokensPerTurn": 8655313,
+          "users": 228
         },
         {
           "effort": "default",
@@ -1841,9 +1827,9 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.5617113999999999,
+          "apiUsdPerTurn": 0.64590575,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3165932,
+          "tokensPerTurn": 3593759,
           "users": 7
         }
       ]
@@ -1856,45 +1842,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "minimal",
-          "apiUsdPerTurn": 0.14142035,
+          "apiUsdPerTurn": 0.1187763,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 131255,
-          "users": 18
+          "tokensPerTurn": 110326,
+          "users": 23
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.15750955,
+          "apiUsdPerTurn": 0.2288125,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 549475,
+          "tokensPerTurn": 947766,
           "users": 64
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.58769325,
+          "apiUsdPerTurn": 1.5804327,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 6807491,
-          "users": 86
+          "tokensPerTurn": 6717102,
+          "users": 84
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.1726018999999999,
+          "apiUsdPerTurn": 1.0711987,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 6227114,
-          "users": 124
+          "tokensPerTurn": 5653166,
+          "users": 128
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.7551031499999998,
+          "apiUsdPerTurn": 1.69688875,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 9376741,
-          "users": 14
+          "tokensPerTurn": 9013685,
+          "users": 12
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.6607009499999998,
+          "apiUsdPerTurn": 1.6667067,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 8608103,
-          "users": 30
+          "tokensPerTurn": 8727534,
+          "users": 31
         }
       ]
     },
@@ -1906,45 +1892,45 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "minimal",
-          "apiUsdPerTurn": 0.602577,
+          "apiUsdPerTurn": 0.603277,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 802995,
-          "users": 43
+          "tokensPerTurn": 803170,
+          "users": 44
         },
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.45121520000000004,
+          "apiUsdPerTurn": 0.4566636,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 813915,
-          "users": 49
+          "tokensPerTurn": 815814,
+          "users": 51
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.801867,
+          "apiUsdPerTurn": 0.755746,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2253004,
-          "users": 113
+          "tokensPerTurn": 2171818,
+          "users": 116
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.243019,
+          "apiUsdPerTurn": 1.1713268000000001,
           "apiUsdPerTask": 3.0367894786727283,
-          "tokensPerTurn": 3124432,
-          "users": 285
+          "tokensPerTurn": 2900610,
+          "users": 277
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.812709,
+          "apiUsdPerTurn": 1.6899856000000002,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4842038,
-          "users": 42
+          "tokensPerTurn": 4392375,
+          "users": 44
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.5853092000000002,
+          "apiUsdPerTurn": 1.5040668000000001,
           "apiUsdPerTask": 5.042070372584852,
-          "tokensPerTurn": 3927660,
-          "users": 68
+          "tokensPerTurn": 3683839,
+          "users": 69
         }
       ]
     },
@@ -1956,38 +1942,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 1.8688065,
+          "apiUsdPerTurn": 1.6993475,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2858648,
-          "users": 73
+          "tokensPerTurn": 2523442,
+          "users": 78
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 1.659182,
+          "apiUsdPerTurn": 1.726186,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2374290,
-          "users": 533
+          "tokensPerTurn": 2511418,
+          "users": 554
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.8754185,
+          "apiUsdPerTurn": 1.8837805,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2732410,
-          "users": 1099
+          "tokensPerTurn": 2728574,
+          "users": 1136
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 3.1247725,
+          "apiUsdPerTurn": 3.1002045,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3934359,
-          "users": 441
+          "tokensPerTurn": 3912221,
+          "users": 423
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 2.903501,
+          "apiUsdPerTurn": 2.908518,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3624098,
-          "users": 270
+          "tokensPerTurn": 3560360,
+          "users": 274
         }
       ]
     },
@@ -1999,38 +1985,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 1.754465,
+          "apiUsdPerTurn": 2.125791,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2665753,
+          "tokensPerTurn": 3246705,
           "users": 50
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 2.2120335,
+          "apiUsdPerTurn": 2.08233,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 3395629,
-          "users": 246
+          "tokensPerTurn": 3181548,
+          "users": 247
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 4.063158,
+          "apiUsdPerTurn": 4.0344435,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 5383062,
-          "users": 378
+          "tokensPerTurn": 5200509,
+          "users": 356
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 4.827912,
+          "apiUsdPerTurn": 4.004845,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 7370492,
-          "users": 148
+          "tokensPerTurn": 6068212,
+          "users": 131
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.4135795,
+          "apiUsdPerTurn": 1.449328,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 2186951,
-          "users": 94
+          "tokensPerTurn": 2288891,
+          "users": 96
         }
       ]
     },
@@ -2042,38 +2028,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.43470980000000004,
+          "apiUsdPerTurn": 0.430923,
           "apiUsdPerTask": 0.627123863474337,
-          "tokensPerTurn": 1211770,
-          "users": 2489
+          "tokensPerTurn": 1190783,
+          "users": 2280
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.7509514,
+          "apiUsdPerTurn": 0.7359864,
           "apiUsdPerTask": 1.7093889413950296,
-          "tokensPerTurn": 2146860,
-          "users": 20342
+          "tokensPerTurn": 2101134,
+          "users": 19410
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.0569248,
+          "apiUsdPerTurn": 1.0373774,
           "apiUsdPerTask": 2.4884757770172325,
-          "tokensPerTurn": 3061474,
-          "users": 37312
+          "tokensPerTurn": 3002024,
+          "users": 35446
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.6706778,
+          "apiUsdPerTurn": 1.6210863999999998,
           "apiUsdPerTask": 6.493906460101273,
-          "tokensPerTurn": 4803936,
-          "users": 9685
+          "tokensPerTurn": 4653923,
+          "users": 9028
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 2.5613942,
+          "apiUsdPerTurn": 2.504374,
           "apiUsdPerTask": 13.48899222238799,
-          "tokensPerTurn": 6757806,
-          "users": 2473
+          "tokensPerTurn": 6593712,
+          "users": 2273
         }
       ]
     },
@@ -2085,38 +2071,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.6672508,
+          "apiUsdPerTurn": 0.6486926000000001,
           "apiUsdPerTask": 1.2718373699608927,
-          "tokensPerTurn": 1437552,
-          "users": 19274
+          "tokensPerTurn": 1398761,
+          "users": 19016
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.8116466000000001,
+          "apiUsdPerTurn": 0.8010878,
           "apiUsdPerTask": 1.3863824137268885,
-          "tokensPerTurn": 1821849,
-          "users": 83098
+          "tokensPerTurn": 1799462,
+          "users": 83738
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.061449,
+          "apiUsdPerTurn": 1.0502562,
           "apiUsdPerTask": 1.8365622956722203,
-          "tokensPerTurn": 2455327,
-          "users": 126125
+          "tokensPerTurn": 2430602,
+          "users": 126984
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.5296898,
+          "apiUsdPerTurn": 1.5104956,
           "apiUsdPerTask": 3.2734572672159628,
-          "tokensPerTurn": 3686487,
-          "users": 54833
+          "tokensPerTurn": 3639651,
+          "users": 53814
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 4.959788400000001,
+          "apiUsdPerTurn": 4.8586318,
           "apiUsdPerTask": 13.647613629782208,
-          "tokensPerTurn": 11218787,
-          "users": 25123
+          "tokensPerTurn": 10995234,
+          "users": 25128
         }
       ]
     },
@@ -2128,37 +2114,37 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.44638520000000004,
+          "apiUsdPerTurn": 0.4610772,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1536840,
+          "tokensPerTurn": 1622385,
           "users": 59
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.44954960000000005,
+          "apiUsdPerTurn": 0.511681,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1671668,
-          "users": 168
+          "tokensPerTurn": 1950126,
+          "users": 165
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 1.0983402000000002,
+          "apiUsdPerTurn": 1.0683878,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4135965,
-          "users": 124
+          "tokensPerTurn": 4064972,
+          "users": 122
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.0775316000000001,
+          "apiUsdPerTurn": 0.9887862000000001,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 4197921,
+          "tokensPerTurn": 3861970,
           "users": 16
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 0.6016492,
+          "apiUsdPerTurn": 0.5559298,
           "apiUsdPerTask": null,
-          "tokensPerTurn": 1640712,
+          "tokensPerTurn": 1736854,
           "users": 18
         }
       ]
@@ -2171,38 +2157,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.1870713,
+          "apiUsdPerTurn": 0.1887966,
           "apiUsdPerTask": 0.24950248399035893,
-          "tokensPerTurn": 739739,
-          "users": 1658
+          "tokensPerTurn": 743321,
+          "users": 1581
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.273764,
+          "apiUsdPerTurn": 0.2679807,
           "apiUsdPerTask": 0.3235497567070719,
-          "tokensPerTurn": 1331731,
-          "users": 6764
+          "tokensPerTurn": 1305877,
+          "users": 6451
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.6633474,
+          "apiUsdPerTurn": 0.6376248,
           "apiUsdPerTask": 0.7604061971175975,
-          "tokensPerTurn": 3467438,
-          "users": 4896
+          "tokensPerTurn": 3314380,
+          "users": 4591
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 0.6903572,
+          "apiUsdPerTurn": 0.6702959000000001,
           "apiUsdPerTask": 2.7144495443964427,
-          "tokensPerTurn": 3532568,
-          "users": 463
+          "tokensPerTurn": 3390120,
+          "users": 427
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 2.1337848,
+          "apiUsdPerTurn": 2.1864536,
           "apiUsdPerTask": 11.557516178959974,
-          "tokensPerTurn": 9739579,
-          "users": 154
+          "tokensPerTurn": 9984623,
+          "users": 157
         }
       ]
     },
@@ -2214,38 +2200,38 @@ export const perTier: PerTier = {
       "efforts": [
         {
           "effort": "low",
-          "apiUsdPerTurn": 0.2430205,
+          "apiUsdPerTurn": 0.2318359,
           "apiUsdPerTask": 0.46763645967992756,
-          "tokensPerTurn": 1030728,
-          "users": 13972
+          "tokensPerTurn": 961439,
+          "users": 14048
         },
         {
           "effort": "medium",
-          "apiUsdPerTurn": 0.409434,
+          "apiUsdPerTurn": 0.40107740000000003,
           "apiUsdPerTask": 0.6095245871012874,
-          "tokensPerTurn": 1889962,
-          "users": 28004
+          "tokensPerTurn": 1845783,
+          "users": 28253
         },
         {
           "effort": "high",
-          "apiUsdPerTurn": 0.7586628000000001,
+          "apiUsdPerTurn": 0.748747,
           "apiUsdPerTask": 1.2291841290139467,
-          "tokensPerTurn": 3670245,
-          "users": 28031
+          "tokensPerTurn": 3618305,
+          "users": 27920
         },
         {
           "effort": "xhigh",
-          "apiUsdPerTurn": 1.2389603999999999,
+          "apiUsdPerTurn": 1.2038826,
           "apiUsdPerTask": 2.1963470863850825,
-          "tokensPerTurn": 6367093,
-          "users": 3194
+          "tokensPerTurn": 5978321,
+          "users": 3081
         },
         {
           "effort": "max",
-          "apiUsdPerTurn": 1.8377736,
+          "apiUsdPerTurn": 1.7375618000000002,
           "apiUsdPerTask": 5.224424028775842,
-          "tokensPerTurn": 9124199,
-          "users": 993
+          "tokensPerTurn": 8528449,
+          "users": 954
         }
       ]
     }
@@ -2299,6 +2285,13 @@ export const perTier: PerTier = {
       "confidence": "high",
       "kind": "perMtok",
       "usdPerMtok": 0.01858490566037736
+    },
+    {
+      "plan": "ChatGPT Plus",
+      "modelId": "gpt-6.1-terra",
+      "confidence": "medium",
+      "kind": "perMtok",
+      "usdPerMtok": 0.014814815
     },
     {
       "plan": "ChatGPT Plus",
@@ -2372,6 +2365,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "ChatGPT Pro 10x",
+      "modelId": "gpt-6.1-terra",
+      "confidence": "low",
+      "kind": "perMtok",
+      "usdPerMtok": 0.0074096028
+    },
+    {
+      "plan": "ChatGPT Pro 10x",
       "modelId": "gpt-6.2-astra",
       "confidence": "high",
       "kind": "perMtok",
@@ -2442,6 +2442,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "ChatGPT Pro 20x",
+      "modelId": "gpt-6.1-terra",
+      "confidence": "low",
+      "kind": "perMtok",
+      "usdPerMtok": 0.0074096028
+    },
+    {
+      "plan": "ChatGPT Pro 20x",
       "modelId": "gpt-6.2-astra",
       "confidence": "high",
       "kind": "perMtok",
@@ -2509,6 +2516,13 @@ export const perTier: PerTier = {
       "confidence": "medium",
       "kind": "perMtok",
       "usdPerMtok": 0.009144077237281842
+    },
+    {
+      "plan": "ChatGPT Pro 500",
+      "modelId": "gpt-6.1-terra",
+      "confidence": "low",
+      "kind": "perMtok",
+      "usdPerMtok": 0.007407407500000001
     },
     {
       "plan": "ChatGPT Pro 500",
@@ -3527,6 +3541,13 @@ export const perTier: PerTier = {
     },
     {
       "plan": "Google AI Pro",
+      "modelId": "claude-sonnet-5.5",
+      "confidence": "low",
+      "kind": "perMtok",
+      "usdPerMtok": 0.20608247
+    },
+    {
+      "plan": "Google AI Pro",
       "modelId": "gemini-4-carbon",
       "confidence": "high",
       "kind": "perMtok",
@@ -4101,13 +4122,6 @@ export const perTier: PerTier = {
     },
     {
       "plan": "OpenCode Go",
-      "modelId": "deepseek-v4.1-flash-1214",
-      "confidence": "high",
-      "kind": "perMtok",
-      "usdPerMtok": 0.001932
-    },
-    {
-      "plan": "OpenCode Go",
       "modelId": "gemini-4",
       "confidence": "high",
       "kind": "perMtok",
@@ -4186,13 +4200,6 @@ export const perTier: PerTier = {
     {
       "plan": "OpenCode Go Plus",
       "modelId": "deepseek-v4.1-flash",
-      "confidence": "high",
-      "kind": "perMtok",
-      "usdPerMtok": 0.003864
-    },
-    {
-      "plan": "OpenCode Go Plus",
-      "modelId": "deepseek-v4.1-flash-1214",
       "confidence": "high",
       "kind": "perMtok",
       "usdPerMtok": 0.003864
@@ -4485,6 +4492,13 @@ export const perTier: PerTier = {
       "usdPerMtok": 0.03265895953757226
     },
     {
+      "plan": "X Ultra",
+      "modelId": "grok-5",
+      "confidence": "medium",
+      "kind": "perMtok",
+      "usdPerMtok": 0.012043956043956045
+    },
+    {
       "plan": "阿里云百炼 Token Plan Essential (¥79)",
       "modelId": "deepseek-v4.1-flash",
       "confidence": "medium",
@@ -4557,8 +4571,8 @@ export const perTier: PerTier = {
         "claude-resets.com",
         "gemini-resets.com"
       ],
-      "count": 3,
-      "boost": 1.2460362654320987,
+      "count": 4,
+      "boost": 1.3437766203703703,
       "boostByModel": {}
     },
     {
@@ -4567,8 +4581,17 @@ export const perTier: PerTier = {
         "claude-resets.com",
         "codex-resets.com"
       ],
-      "count": 9,
-      "boost": 2.5716084104938273,
+      "count": 8,
+      "boost": 2.375846450617284,
+      "boostByModel": {}
+    },
+    {
+      "seller": "xAI",
+      "sources": [
+        "x.com/bot"
+      ],
+      "count": 0,
+      "boost": 1,
       "boostByModel": {}
     }
   ]
